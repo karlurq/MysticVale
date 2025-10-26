@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3 uid="uid://c6heecloq1r1n"]
+
+[ext_resource type="Texture2D" uid="uid://b4rxbf7fwhvhv" path="res://Chap1/Map/texture/ch1m1/tileset.png" id="1_r62u2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dr6d3"]
+atlas = ExtResource("1_r62u2")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m6tan"]
+atlas = ExtResource("1_r62u2")
+region = Rect2(16, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2vug8"]
+atlas = ExtResource("1_r62u2")
+region = Rect2(32, 48, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_77whn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dr6d3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m6tan")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2vug8")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D"]
+sprite_frames = SubResource("SpriteFrames_77whn")
+autoplay = "default"
+frame = 2
+frame_progress = 1.0

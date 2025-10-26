@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://d4dkk2fj3d7c2"]
+
+[ext_resource type="Texture2D" uid="uid://dhs6m3k6qp8jn" path="res://ENEMIES/princess_projectile.png" id="1_24v1w"]
+[ext_resource type="Script" uid="uid://813lq880a40k" path="res://enemy (shoulda done this sooner im sorry)/projectilescene.gd" id="1_db6o3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_85lj5"]
+size = Vector2(91.09531, 38)
+
+[node name="Projectile" type="Area2D"]
+script = ExtResource("1_db6o3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(59.83383, -28.814291)
+rotation = -0.3700098
+skew = 0.4607669
+shape = SubResource("RectangleShape2D_85lj5")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(54, -26)
+texture = ExtResource("1_24v1w")
+
+[node name="Timer" type="Timer" parent="."]

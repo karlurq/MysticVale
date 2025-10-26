@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://dcb5xm8k3qh2v"]
+
+[ext_resource type="Script" uid="uid://bvyxm8k3qh2vw" path="res://vignette_effect.gd" id="1_vignette"]
+
+[node name="VignetteEffect" type="CanvasLayer"]
+layer = 100
+script = ExtResource("1_vignette")
+vignette_intensity = 0.6
+vignette_radius = 0.5
+vignette_softness = 0.5
+

@@ -1,0 +1,261 @@
+[gd_scene load_steps=31 format=3 uid="uid://m12ackhywine"]
+
+[ext_resource type="Texture2D" uid="uid://4jxx5hrbl4v8" path="res://For_All/Assets/shop/Idle.png" id="1_f13pu"]
+[ext_resource type="Script" uid="uid://r35uyt6l47v1" path="res://For_All/scenes/dialogue_interactable.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://7w8wl23dwltn" path="res://For_All/guide.tres" id="2_v7smb"]
+[ext_resource type="Texture2D" uid="uid://cptjh8lau18qg" path="res://For_All/Assets/shop/Dialogue.png" id="3_5b1l4"]
+[ext_resource type="FontFile" uid="uid://bcx2o3uqgwtju" path="res://intro/font/Jersey10-Regular.ttf" id="3_6odpl"]
+[ext_resource type="FontFile" uid="uid://ivack1q7ea01" path="res://MainMenu/Font/04B_03__.TTF" id="6_6odpl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q4ud8"]
+atlas = ExtResource("1_f13pu")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iihkc"]
+atlas = ExtResource("1_f13pu")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iwcii"]
+atlas = ExtResource("1_f13pu")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oiucl"]
+atlas = ExtResource("1_f13pu")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7jgaj"]
+atlas = ExtResource("1_f13pu")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0w30y"]
+atlas = ExtResource("1_f13pu")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_luwpe"]
+atlas = ExtResource("3_5b1l4")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v7smb"]
+atlas = ExtResource("3_5b1l4")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6odpl"]
+atlas = ExtResource("3_5b1l4")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6v5jy"]
+atlas = ExtResource("3_5b1l4")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_80bn3"]
+atlas = ExtResource("3_5b1l4")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7hs5c"]
+atlas = ExtResource("3_5b1l4")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l8ggu"]
+atlas = ExtResource("3_5b1l4")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ep3cu"]
+atlas = ExtResource("3_5b1l4")
+region = Rect2(896, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_866r1"]
+atlas = ExtResource("3_5b1l4")
+region = Rect2(1024, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tkg1c"]
+atlas = ExtResource("3_5b1l4")
+region = Rect2(1152, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h0ids"]
+atlas = ExtResource("3_5b1l4")
+region = Rect2(1280, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8s5ag"]
+atlas = ExtResource("3_5b1l4")
+region = Rect2(1408, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l8fb6"]
+atlas = ExtResource("3_5b1l4")
+region = Rect2(1536, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1oiuh"]
+atlas = ExtResource("3_5b1l4")
+region = Rect2(1664, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_58jb4"]
+atlas = ExtResource("3_5b1l4")
+region = Rect2(1792, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q5d38"]
+atlas = ExtResource("3_5b1l4")
+region = Rect2(1920, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jysrv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q4ud8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iihkc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iwcii")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oiucl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7jgaj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0w30y")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_luwpe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v7smb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6odpl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6v5jy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_80bn3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7hs5c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l8ggu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ep3cu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_866r1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tkg1c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tkg1c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tkg1c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tkg1c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tkg1c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tkg1c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tkg1c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h0ids")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8s5ag")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l8fb6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1oiuh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_58jb4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q5d38")
+}],
+"loop": true,
+"name": &"dialogue",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trader"]
+size = Vector2(45, 98)
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+z_index = 100
+script = ExtResource("1_script")
+speaker_name = "Trader"
+dialogue_lines = Array[String](["Ah, a customer! Welcome, welcome.", "I travel the lands buying rare goods and selling even rarer treasures.", "...Or at least, I will. Once my caravan arrives.", "You see, bandits ambushed us two towns back. Lost half my inventory.", "The other half? Still stuck in customs. Don't ask.", "But fear not! A true trader always finds opportunity.", "Tell you what—come back when I'm restocked, and I'll give you a fair deal.", "First customer discount. You have my word."])
+face_player = true
+play_dialogue_animation = true
+dialogue_background = ExtResource("2_v7smb")
+dialogue_font = ExtResource("3_6odpl")
+dialogue_font_size = 25
+dialogue_font_color = Color(0, 0, 0, 1)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+z_index = 100
+sprite_frames = SubResource("SpriteFrames_jysrv")
+animation = &"dialogue"
+autoplay = "default"
+frame_progress = 0.8376238
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-9.5, 17)
+shape = SubResource("RectangleShape2D_trader")
+
+[node name="Label" type="Label" parent="."]
+z_index = 100
+offset_left = -86.0
+offset_top = -45.0
+offset_right = 90.0
+offset_bottom = -22.0
+theme_override_fonts/font = ExtResource("6_6odpl")
+text = "Press [E] to interact"
+horizontal_alignment = 1
+
+[node name="Dialogue" type="CanvasLayer" parent="."]
+layer = 10
+visible = false
+
+[node name="Panel" type="Panel" parent="Dialogue"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = 100.0
+offset_right = 220.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Dialogue/Panel"]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1

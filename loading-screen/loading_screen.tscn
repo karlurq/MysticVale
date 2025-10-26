@@ -1,0 +1,82 @@
+[gd_scene load_steps=10 format=3 uid="uid://dtturm512fv8q"]
+
+[ext_resource type="Texture2D" uid="uid://ipnetwga4fqs" path="res://loading screen/LOADING.png" id="1_htrc2"]
+[ext_resource type="Script" uid="uid://5yx4djjccyon" path="res://loading-screen/loading_screen.gd" id="1_weff3"]
+[ext_resource type="FontFile" uid="uid://omsq42vtnoci" path="res://loading-screen/OldeTome.ttf" id="2_weff3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fgney"]
+atlas = ExtResource("1_htrc2")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_74xf4"]
+atlas = ExtResource("1_htrc2")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pa1l2"]
+atlas = ExtResource("1_htrc2")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_401ed"]
+atlas = ExtResource("1_htrc2")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_38ncu"]
+atlas = ExtResource("1_htrc2")
+region = Rect2(384, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jrdmd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fgney")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_74xf4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pa1l2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_401ed")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_38ncu")
+}],
+"loop": true,
+"name": &"default",
+"speed": 7.0
+}]
+
+[node name="LoadingScreen" type="CanvasLayer"]
+script = ExtResource("1_weff3")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(640, 346)
+sprite_frames = SubResource("SpriteFrames_jrdmd")
+autoplay = "default"
+frame_progress = 0.060565066
+
+[node name="Label" type="Label" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -88.0
+offset_top = -296.0
+offset_right = 82.0
+offset_bottom = -256.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_weff3")
+theme_override_font_sizes/font_size = 41
+text = "Loading . . ."

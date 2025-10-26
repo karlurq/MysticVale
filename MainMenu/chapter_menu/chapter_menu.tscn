@@ -1,0 +1,182 @@
+[gd_scene load_steps=14 format=3 uid="uid://doeo3rpoo8inb"]
+
+[ext_resource type="Script" uid="uid://8rp745lpghmt" path="res://MainMenu/chapter_menu/chapter_menu.gd" id="1_nrl1j"]
+[ext_resource type="Texture2D" uid="uid://csar7h5ifd5du" path="res://MainMenu/chapter_menu/BUTTONS/button4.png" id="2_mfw6s"]
+[ext_resource type="Texture2D" uid="uid://bcr6vwdarp6r4" path="res://MainMenu/chapter_menu/BUTTONS/button6.png" id="3_hjmrw"]
+[ext_resource type="Texture2D" uid="uid://cam72tq1p8rpr" path="res://MainMenu/chapter_menu/BUTTONS/button5.png" id="4_ui8r4"]
+[ext_resource type="FontFile" uid="uid://bdarcost32jge" path="res://MainMenu/Font/PixelifySans-VariableFont_wght.ttf" id="13_ptufe"]
+[ext_resource type="Texture2D" uid="uid://cr2e40v7fjxvn" path="res://MainMenu/chapter_menu/photos/566523280_1397168158640630_5268110742114224768_n.png" id="14_522s6"]
+[ext_resource type="Texture2D" uid="uid://brhjq6loagb3h" path="res://MainMenu/chapter_menu/BUTTONS/button1.png" id="14_c5qdi"]
+[ext_resource type="Texture2D" uid="uid://csdb3x0bm8h2a" path="res://MainMenu/chapter_menu/photos/565065540_1124712949640632_6464068282804299087_n.png" id="14_igwx4"]
+[ext_resource type="Texture2D" uid="uid://b3jc45bqnq1if" path="res://MainMenu/chapter_menu/photos/Capture.PNG" id="15_2s0dw"]
+[ext_resource type="Texture2D" uid="uid://c01567pny3h18" path="res://MainMenu/chapter_menu/BUTTONS/button3.png" id="15_mfw6s"]
+[ext_resource type="Texture2D" uid="uid://biarfkfvh6ljm" path="res://MainMenu/chapter_menu/photos/566527127_2216679492187351_5239760387426664519_n.png" id="16_e3gt4"]
+[ext_resource type="Texture2D" uid="uid://cifyaggbfv3gf" path="res://MainMenu/chapter_menu/BUTTONS/button2.png" id="16_hjmrw"]
+[ext_resource type="FontFile" uid="uid://bjuop1515x0so" path="res://MainMenu/chapter_menu/OldeTome.ttf" id="22_wsfu3"]
+
+[node name="ChapterMenu" type="CanvasLayer"]
+script = ExtResource("1_nrl1j")
+
+[node name="Overlay" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09411765, 0, 0.07058824, 0.003921569)
+
+[node name="ChapterButton1" type="TextureButton" parent="."]
+offset_left = 214.0
+offset_top = 271.0
+offset_right = 514.0
+offset_bottom = 361.0
+texture_normal = ExtResource("2_mfw6s")
+texture_pressed = ExtResource("3_hjmrw")
+texture_hover = ExtResource("4_ui8r4")
+
+[node name="ChapterButton2" type="TextureButton" parent="."]
+offset_left = 766.0
+offset_top = 271.0
+offset_right = 1066.0
+offset_bottom = 361.0
+texture_normal = ExtResource("2_mfw6s")
+texture_pressed = ExtResource("3_hjmrw")
+texture_hover = ExtResource("4_ui8r4")
+
+[node name="ChapterButton3" type="TextureButton" parent="."]
+offset_left = 214.0
+offset_top = 574.0
+offset_right = 514.0
+offset_bottom = 664.0
+texture_normal = ExtResource("2_mfw6s")
+texture_pressed = ExtResource("3_hjmrw")
+texture_hover = ExtResource("4_ui8r4")
+
+[node name="BackButton" type="TextureButton" parent="."]
+offset_left = 24.0
+offset_top = 52.0
+offset_right = 149.0
+offset_bottom = 108.0
+toggle_mode = true
+texture_normal = ExtResource("14_c5qdi")
+texture_pressed = ExtResource("15_mfw6s")
+texture_hover = ExtResource("16_hjmrw")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="ChapterButton4" type="TextureButton" parent="."]
+offset_left = 766.0
+offset_top = 574.0
+offset_right = 1066.0
+offset_bottom = 664.0
+texture_normal = ExtResource("2_mfw6s")
+texture_pressed = ExtResource("3_hjmrw")
+texture_hover = ExtResource("4_ui8r4")
+
+[node name="preview" type="TextureRect" parent="."]
+offset_left = 259.0
+offset_top = 61.0
+offset_right = 469.0
+offset_bottom = 263.0
+texture = ExtResource("14_522s6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="preview2" type="TextureRect" parent="."]
+offset_left = 812.0
+offset_top = 61.0
+offset_right = 1022.0
+offset_bottom = 263.0
+texture = ExtResource("14_igwx4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="preview3" type="TextureRect" parent="."]
+offset_left = 259.0
+offset_top = 365.0
+offset_right = 469.0
+offset_bottom = 567.0
+texture = ExtResource("16_e3gt4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="preview4" type="TextureRect" parent="."]
+offset_left = 812.0
+offset_top = 365.0
+offset_right = 1022.0
+offset_bottom = 567.0
+texture = ExtResource("15_2s0dw")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="."]
+offset_left = 56.0
+offset_top = 64.0
+offset_right = 123.0
+offset_bottom = 98.0
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("22_wsfu3")
+theme_override_font_sizes/font_size = 33
+text = "Back"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_trim_flags = 128
+
+[node name="Label2" type="Label" parent="."]
+offset_left = 218.0
+offset_top = 275.0
+offset_right = 510.0
+offset_bottom = 316.0
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("13_ptufe")
+theme_override_font_sizes/font_size = 33
+text = "Chapter One"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_trim_flags = 128
+
+[node name="Label3" type="Label" parent="."]
+offset_left = 770.0
+offset_top = 274.0
+offset_right = 1062.0
+offset_bottom = 315.0
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("13_ptufe")
+theme_override_font_sizes/font_size = 33
+text = "Chapter Two"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_trim_flags = 128
+
+[node name="Label4" type="Label" parent="."]
+offset_left = 218.0
+offset_top = 578.0
+offset_right = 510.0
+offset_bottom = 619.0
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("13_ptufe")
+theme_override_font_sizes/font_size = 33
+text = "Chapter Three"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_trim_flags = 128
+
+[node name="Label5" type="Label" parent="."]
+offset_left = 768.0
+offset_top = 578.0
+offset_right = 1060.0
+offset_bottom = 619.0
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("13_ptufe")
+theme_override_font_sizes/font_size = 33
+text = "Chapter Four"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_trim_flags = 128
+
+[connection signal="pressed" from="ChapterButton1" to="." method="_on_chapter_button_1_pressed"]
+[connection signal="pressed" from="ChapterButton2" to="." method="_on_chapter_button_2_pressed"]
+[connection signal="pressed" from="ChapterButton3" to="." method="_on_chapter_button_3_pressed"]
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="ChapterButton4" to="." method="_on_chapter_button_4_pressed"]

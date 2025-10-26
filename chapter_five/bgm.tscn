@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://c31hqci57j38c"]
+
+[ext_resource type="AudioStream" uid="uid://cks1gvnvy7l01" path="res://msuic/Suspense Dark Ambient Mysterious &Thriller Music(No Copyright)Tension Mystery Background Music.mp3" id="1_l7bcd"]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer"]
+stream = ExtResource("1_l7bcd")
+volume_db = -54.339
+autoplay = true
+bus = &"echoe"
+parameters/looping = true

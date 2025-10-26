@@ -1,0 +1,134 @@
+================================================================================
+           SPLASH SCREEN SETUP GUIDE - MYSTIC VALE
+           (The intro that plays BEFORE the main menu)
+================================================================================
+
+✅ STEP 1: PREPARE YOUR LOGO IMAGE
+────────────────────────────────────────────────────────────────────────────
+1. Find or create your game logo or studio logo
+2. Save it as a PNG file (transparent background recommended)
+3. Copy the image file into the "splash_screen" folder in your project
+
+
+✅ STEP 2: OPEN THE SPLASH SCREEN SCENE IN GODOT
+────────────────────────────────────────────────────────────────────────────
+1. Open your Mystic Vale project in Godot
+2. In the FileSystem panel (bottom left), navigate to:
+   res://splash_screen/
+3. Double-click "splash_screen.tscn" to open it
+
+
+✅ STEP 3: ADD YOUR LOGO TO THE SCENE
+────────────────────────────────────────────────────────────────────────────
+1. Look at the Scene panel (top left)
+2. Click on the "Logo" node
+3. Look at the Inspector panel (right side)
+4. Find the "Texture" property (under TextureRect section)
+5. Click the dropdown arrow next to "Texture"
+6. Click "Load"
+7. Navigate to your logo image and select it
+8. Your logo should now appear in the center of the screen!
+
+
+✅ STEP 4: ADJUST LOGO SIZE (OPTIONAL)
+────────────────────────────────────────────────────────────────────────────
+1. With the "Logo" node still selected
+2. In the Inspector, find "Offset Left", "Offset Top", etc.
+3. Adjust these values to make the logo bigger or smaller:
+   - Current: Left=-200, Top=-100, Right=200, Bottom=100
+   - For bigger: Left=-400, Top=-200, Right=400, Bottom=200
+   - For smaller: Left=-100, Top=-50, Right=100, Bottom=50
+
+
+✅ STEP 5: SET AS YOUR GAME'S STARTUP SCENE
+────────────────────────────────────────────────────────────────────────────
+1. In Godot's top menu, click "Project"
+2. Click "Project Settings..."
+3. In the left panel, click "Application" → "Run"
+4. Find "Main Scene" at the top
+5. Click the folder icon next to it
+6. Navigate to: res://splash_screen/splash_screen.tscn
+7. Click "Open"
+8. Click "Close" to close Project Settings
+
+   OR if you prefer, manually edit project.godot:
+   - Open project.godot in a text editor
+   - Find: run/main_scene="uid://c3idsj77kmk8h"
+   - Change to: run/main_scene="res://splash_screen/splash_screen.tscn"
+   - Save
+
+
+✅ STEP 6: TEST YOUR SPLASH SCREEN
+────────────────────────────────────────────────────────────────────────────
+1. Press F5 (or click the Play button at the top right)
+2. Your splash screen should appear with your logo
+3. Press any key or wait 5 seconds
+4. It should fade to black and then load your main menu
+
+
+✅ CUSTOMIZATION OPTIONS
+────────────────────────────────────────────────────────────────────────────
+
+🎨 Change the background color:
+   1. Select "Background" node
+   2. In Inspector, change "Color" property
+
+🎨 Change "Press Any Key" text:
+   1. Select "PressAnyKeyLabel" node
+   2. In Inspector, change "Text" property
+   3. You can also change font size
+
+⏱️ Change how long before auto-skip:
+   1. Open splash_screen.gd in the script editor
+   2. Find line: await get_tree().create_timer(5.0).timeout
+   3. Change 5.0 to any number of seconds you want
+
+⏱️ Change fade-in speed:
+   1. In splash_screen.gd, find the fade_in_logo() function
+   2. Change 1.5 to a different number (seconds)
+
+🔊 Add a startup sound:
+   1. Add an AudioStreamPlayer node to the scene
+   2. Set your sound file in its Stream property
+   3. In splash_screen.gd, in _ready(), add: $AudioStreamPlayer.play()
+
+
+✅ ADDING MULTIPLE LOGOS (like Studio → Game Logo)
+────────────────────────────────────────────────────────────────────────────
+If you want to show multiple logos in sequence:
+
+1. Right-click "Logo" node and select "Duplicate"
+2. Rename to "Logo2"
+3. Assign different image to Logo2
+4. Edit splash_screen.gd to show them in sequence (ask for help if needed)
+
+
+📝 NOTES
+────────────────────────────────────────────────────────────────────────────
+- The splash screen automatically skips to your main menu
+- Players can press any key or click to skip immediately
+- Your cutscene intro (in the intro folder) is separate and untouched
+- Main menu path is: res://MainMenu/Scenes/Options/MainMenu.tscn
+
+
+🆘 TROUBLESHOOTING
+────────────────────────────────────────────────────────────────────────────
+Problem: Splash screen doesn't show when I run the game
+Solution: Make sure you completed Step 5 (set as main scene)
+
+Problem: I get an error about main menu not found
+Solution: Check that the main menu path in splash_screen.gd is correct
+
+Problem: Logo doesn't show
+Solution: Make sure you loaded an image in Step 3
+
+Problem: Can't skip with keyboard
+Solution: Try clicking with the mouse instead, or wait for auto-skip
+
+
+✅ YOU'RE DONE!
+────────────────────────────────────────────────────────────────────────────
+Your game now has a professional splash screen that shows before the main menu!
+
+Game flow: Splash Screen → Main Menu → Your Cutscene (when player starts)
+

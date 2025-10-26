@@ -1,0 +1,139 @@
+[gd_scene load_steps=20 format=3 uid="uid://xcowecxadwq4"]
+
+[ext_resource type="Script" uid="uid://dptl8e7dbbcuk" path="res://ch-3/scenes/npc.gd" id="1_vnatw"]
+[ext_resource type="Texture2D" uid="uid://ory3mrsb54ke" path="res://ch-3/assets/sprites/NPC_s/woman-idle.png" id="2_7gguy"]
+[ext_resource type="Texture2D" uid="uid://5ryx7wn2i73r" path="res://ch-3/assets/sprites/NPC_s/woman-walk.png" id="3_7gguy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rv78h"]
+size = Vector2(37, 48.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7n8xq"]
+size = Vector2(39, 55.5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l48g0"]
+atlas = ExtResource("2_7gguy")
+region = Rect2(0, 0, 37, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_faryi"]
+atlas = ExtResource("2_7gguy")
+region = Rect2(37, 0, 37, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kwrhm"]
+atlas = ExtResource("2_7gguy")
+region = Rect2(74, 0, 37, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e0b6m"]
+atlas = ExtResource("2_7gguy")
+region = Rect2(111, 0, 37, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tr2lc"]
+atlas = ExtResource("2_7gguy")
+region = Rect2(148, 0, 37, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aumwc"]
+atlas = ExtResource("2_7gguy")
+region = Rect2(185, 0, 37, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_70vnk"]
+atlas = ExtResource("2_7gguy")
+region = Rect2(222, 0, 37, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6g4lv"]
+atlas = ExtResource("3_7gguy")
+region = Rect2(0, 0, 37, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6eh7r"]
+atlas = ExtResource("3_7gguy")
+region = Rect2(37, 0, 37, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4im34"]
+atlas = ExtResource("3_7gguy")
+region = Rect2(74, 0, 37, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rd7qk"]
+atlas = ExtResource("3_7gguy")
+region = Rect2(111, 0, 37, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r6g3w"]
+atlas = ExtResource("3_7gguy")
+region = Rect2(148, 0, 37, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_foc6q"]
+atlas = ExtResource("3_7gguy")
+region = Rect2(185, 0, 37, 46)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v4e37"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l48g0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_faryi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kwrhm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e0b6m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tr2lc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aumwc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_70vnk")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6g4lv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6eh7r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4im34")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rd7qk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r6g3w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_foc6q")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 8.0
+}]
+
+[node name="NPC" type="CharacterBody2D"]
+script = ExtResource("1_vnatw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_rv78h")
+disabled = true
+debug_color = Color(0.87659526, 0.27467412, 0.531625, 0.41960785)
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(57, 43)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-57, -38.25)
+shape = SubResource("RectangleShape2D_7n8xq")
+debug_color = Color(0.69400066, 0.3439201, 0.8991418, 0.41960785)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(1.5258789e-05, 1.9073486e-06)
+scale = Vector2(2.1015203, 1.4638067)
+sprite_frames = SubResource("SpriteFrames_v4e37")
+animation = &"idle"
+frame_progress = 0.8638606

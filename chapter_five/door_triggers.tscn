@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://bt3wwq4oq3wfu"]
+
+[ext_resource type="Script" uid="uid://bik8rcdgq53k8" path="res://door_triggers.gd" id="1_qj4d8"]
+[ext_resource type="FontFile" uid="uid://bvyv6df1j22x3" path="res://BoldPixels.otf" id="2_62cb1"]
+[ext_resource type="AudioStream" uid="uid://b0jdlt5ap1kgn" path="res://sfx/door_rattle_01-102296.mp3" id="3_62cb1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7oiek"]
+size = Vector2(20, 30)
+
+[node name="DoorTriggers" type="Node2D"]
+script = ExtResource("1_qj4d8")
+
+[node name="NoEntryZones" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NoEntryZones"]
+position = Vector2(18369, -2695)
+shape = SubResource("RectangleShape2D_7oiek")
+
+[node name="NoEntry" type="Label" parent="."]
+visible = false
+offset_left = 18317.0
+offset_top = -2735.0
+offset_right = 18433.0
+offset_bottom = -2712.0
+theme_override_fonts/font = ExtResource("2_62cb1")
+theme_override_font_sizes/font_size = 15
+text = "Can't go in there."
+
+[node name="LockedDoor" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_62cb1")
+volume_db = 4.334
+pitch_scale = 0.56

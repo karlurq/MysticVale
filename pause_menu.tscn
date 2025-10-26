@@ -1,0 +1,99 @@
+[gd_scene load_steps=11 format=3 uid="uid://c3axggpjfwnv5"]
+
+[ext_resource type="Script" uid="uid://bd07nopbrntba" path="res://PauseMenu.gd" id="1_nwcfo"]
+[ext_resource type="Shader" uid="uid://bdwya5w0dtcgs" path="res://pause_menu.gdshader" id="2_05uyy"]
+[ext_resource type="Texture2D" uid="uid://cmgu0p6ucgibd" path="res://MainMenu/GUI/options.tres" id="2_p81d2"]
+[ext_resource type="FontFile" uid="uid://bcx2o3uqgwtju" path="res://intro/font/Jersey10-Regular.ttf" id="4_p81d2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2nc7s"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_05uyy"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p81d2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d3xb4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mxa3g"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p81d2"]
+shader = ExtResource("2_05uyy")
+
+[node name="PauseMenu" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_nwcfo")
+
+[node name="IconButton" type="Button" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -50.0
+offset_top = 14.000001
+offset_right = -42.0
+offset_bottom = 26.0
+grow_horizontal = 0
+focus_mode = 0
+mouse_filter = 2
+scale = Vector2(5, 5)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_icons/icon = ExtResource("2_p81d2")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2nc7s")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_05uyy")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_p81d2")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_d3xb4")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_mxa3g")
+icon = ExtResource("2_p81d2")
+
+[node name="Panel" type="Panel" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="TextureRect" parent="Panel"]
+material = SubResource("ShaderMaterial_p81d2")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 100.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_p81d2")
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="Resume" type="Button" parent="Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_p81d2")
+text = "Resume"
+
+[node name="Restart" type="Button" parent="Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_p81d2")
+text = "Restart"
+
+[node name="Quit" type="Button" parent="Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_p81d2")
+text = "Quit to Main Menu"

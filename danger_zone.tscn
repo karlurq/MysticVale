@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://dsgnt53diq0qn"]
+
+[ext_resource type="Script" uid="uid://cphykhbyaq3a3" path="res://danger_zone.gd" id="1_frfhk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_crylr"]
+size = Vector2(2622.25, 388)
+
+[node name="DangerZone" type="Area2D"]
+collision_layer = 8
+collision_mask = 1
+monitoring = true
+monitorable = true
+script = ExtResource("1_frfhk")
+debug = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1303.875, 486)
+shape = SubResource("RectangleShape2D_crylr")

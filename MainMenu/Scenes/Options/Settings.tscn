@@ -1,0 +1,99 @@
+[gd_scene load_steps=15 format=3 uid="uid://bcgsm47pk4x2f"]
+
+[ext_resource type="Script" uid="uid://iboee2ixb6e7" path="res://MainMenu/Scripts/settings.gd" id="1_74x7w"]
+[ext_resource type="Texture2D" uid="uid://cidgla3oqkmoa" path="res://MainMenu/BG/MainMenuBG/sky.png" id="1_646k0"]
+[ext_resource type="Shader" uid="uid://dltq7g8akjoqt" path="res://auto_scroller.gdshader" id="2_efosg"]
+[ext_resource type="Texture2D" uid="uid://bbw3l7ns3qacb" path="res://MainMenu/BG/MainMenuBG/far-clouds.png" id="3_4eoc7"]
+[ext_resource type="Texture2D" uid="uid://nei8g3fblyr7" path="res://MainMenu/BG/MainMenuBG/near-clouds.png" id="4_74x7w"]
+[ext_resource type="Texture2D" uid="uid://bcnsdxg457gf4" path="res://MainMenu/BG/MainMenuBG/far-mountains.png" id="5_ys4a0"]
+[ext_resource type="Texture2D" uid="uid://cub65x0y0ym76" path="res://MainMenu/BG/MainMenuBG/mountains.png" id="6_eaxjk"]
+[ext_resource type="Texture2D" uid="uid://dxjs1s2ge2yl0" path="res://MainMenu/BG/MainMenuBG/trees.png" id="7_ci1r4"]
+[ext_resource type="AudioStream" uid="uid://dqp13yh5klvku" path="res://MainMenu/magic cliffs.ogg" id="9_bkggv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eaxjk"]
+shader = ExtResource("2_efosg")
+shader_parameter/direction = Vector2(1, 0)
+shader_parameter/speed_scale = 0.02
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ci1r4"]
+shader = ExtResource("2_efosg")
+shader_parameter/direction = Vector2(3, 0)
+shader_parameter/speed_scale = 0.02
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ecit4"]
+shader = ExtResource("2_efosg")
+shader_parameter/direction = Vector2(6, 0)
+shader_parameter/speed_scale = 0.02
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fg815"]
+shader = ExtResource("2_efosg")
+shader_parameter/direction = Vector2(6, 0)
+shader_parameter/speed_scale = 0.02
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i10pe"]
+shader = ExtResource("2_efosg")
+shader_parameter/direction = Vector2(10, 0)
+shader_parameter/speed_scale = 0.02
+
+[node name="AutoScroller" type="Node2D"]
+script = ExtResource("1_74x7w")
+
+[node name="BackFixedTuxture" type="TextureRect" parent="."]
+offset_top = -45.0
+offset_right = 320.0
+offset_bottom = 195.0
+scale = Vector2(4.00497, 4.00497)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("1_646k0")
+
+[node name="TextureRectFarClouds" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_eaxjk")
+offset_top = -45.0
+offset_right = 320.0
+offset_bottom = 195.0
+scale = Vector2(4.00497, 4.00497)
+texture = ExtResource("3_4eoc7")
+stretch_mode = 1
+
+[node name="TextureRectNearClouds" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_ci1r4")
+offset_top = -45.0
+offset_right = 320.0
+offset_bottom = 195.0
+scale = Vector2(4.00497, 4.00497)
+texture = ExtResource("4_74x7w")
+stretch_mode = 1
+
+[node name="TextureRectFarMountains" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_ecit4")
+offset_top = -45.0
+offset_right = 320.0
+offset_bottom = 195.0
+scale = Vector2(4.00497, 4.00497)
+texture = ExtResource("5_ys4a0")
+stretch_mode = 1
+
+[node name="TextureRectMountains" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_fg815")
+offset_top = -45.0
+offset_right = 320.0
+offset_bottom = 195.0
+scale = Vector2(4.00497, 4.00497)
+texture = ExtResource("6_eaxjk")
+stretch_mode = 1
+
+[node name="TextureRectTrees" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_i10pe")
+offset_top = -45.0
+offset_right = 320.0
+offset_bottom = 195.0
+scale = Vector2(4.00497, 4.00497)
+texture = ExtResource("7_ci1r4")
+stretch_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_bkggv")
+autoplay = true
+parameters/looping = true

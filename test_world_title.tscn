@@ -1,0 +1,27 @@
+[gd_scene load_steps=2 format=3 uid="uid://test_world_title_123"]
+
+[ext_resource type="PackedScene" uid="uid://c1234568aa0wt" path="res://WorldTitle.tscn" id="1_worldtitle"]
+
+[node name="TestWorldTitle" type="Node2D"]
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.2, 0.3, 0.5, 1)
+
+[node name="Label" type="Label" parent="."]
+offset_left = 350.0
+offset_top = 300.0
+offset_right = 800.0
+offset_bottom = 350.0
+theme_override_font_sizes/font_size = 32
+text = "Testing World Title...
+Watch the top of the screen!"
+horizontal_alignment = 1
+
+[node name="WorldTitle" parent="." instance=ExtResource("1_worldtitle")]
+world_name = "TEST - It Works!"
+fade_in_duration = 0.5
+display_duration = 2.0
+fade_out_duration = 1.0
+

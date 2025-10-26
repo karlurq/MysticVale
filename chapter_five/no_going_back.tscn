@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3 uid="uid://co8ml632g7g30"]
+
+[ext_resource type="Script" uid="uid://bik8rcdgq53k8" path="res://chapter_five/door_triggers.gd" id="1_yaoyl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yaoyl"]
+size = Vector2(64, 200)
+
+[node name="NoGoingBack" type="Node"]
+script = ExtResource("1_yaoyl")
+
+[node name="NoEntryZones" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NoEntryZones"]
+shape = SubResource("RectangleShape2D_yaoyl")
+
+[node name="NoEntry" type="Label" parent="."]
+offset_left = -100.0
+offset_top = -150.0
+offset_right = 100.0
+offset_bottom = -120.0
+theme_override_font_sizes/font_size = 16
+text = "Can't go back there!"
+horizontal_alignment = 1
+vertical_alignment = 1
+visible = false
+
+[node name="LockedDoor" type="AudioStreamPlayer" parent="."]
+

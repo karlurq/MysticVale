@@ -1,0 +1,121 @@
+[gd_scene load_steps=17 format=3 uid="uid://opoy7v11jnpf"]
+
+[ext_resource type="Script" uid="uid://dnhy0f4ovj868" path="res://MainMenu/Scripts/character.gd" id="1_p3cti"]
+[ext_resource type="Texture2D" uid="uid://cidgla3oqkmoa" path="res://MainMenu/BG/MainMenuBG/sky.png" id="1_peemv"]
+[ext_resource type="Shader" uid="uid://dltq7g8akjoqt" path="res://auto_scroller.gdshader" id="2_omicx"]
+[ext_resource type="Texture2D" uid="uid://bbw3l7ns3qacb" path="res://MainMenu/BG/MainMenuBG/far-clouds.png" id="3_8au8k"]
+[ext_resource type="Texture2D" uid="uid://nei8g3fblyr7" path="res://MainMenu/BG/MainMenuBG/near-clouds.png" id="4_p3cti"]
+[ext_resource type="Texture2D" uid="uid://bcnsdxg457gf4" path="res://MainMenu/BG/MainMenuBG/far-mountains.png" id="5_fgiha"]
+[ext_resource type="Texture2D" uid="uid://cub65x0y0ym76" path="res://MainMenu/BG/MainMenuBG/mountains.png" id="6_6s7kk"]
+[ext_resource type="Texture2D" uid="uid://dxjs1s2ge2yl0" path="res://MainMenu/BG/MainMenuBG/trees.png" id="7_0tob0"]
+[ext_resource type="Texture2D" uid="uid://sre273uciseq" path="res://MainMenu/GUI/new_atlas_texture.tres" id="9_8au8k"]
+[ext_resource type="AudioStream" uid="uid://6tomylifcdno" path="res://MainMenu/Music/2017 12_ Clement Panchout_ Omno (Demo)_ Contemplative.wav" id="9_p3cti"]
+[ext_resource type="FontFile" uid="uid://cgd53mytwxn2m" path="res://MainMenu/Font/Jacquard12-Regular.ttf" id="10_p3cti"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p3cti"]
+shader = ExtResource("2_omicx")
+shader_parameter/direction = Vector2(1, 0)
+shader_parameter/speed_scale = 0.02
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fgiha"]
+shader = ExtResource("2_omicx")
+shader_parameter/direction = Vector2(3, 0)
+shader_parameter/speed_scale = 0.02
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6s7kk"]
+shader = ExtResource("2_omicx")
+shader_parameter/direction = Vector2(6, 0)
+shader_parameter/speed_scale = 0.02
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0tob0"]
+shader = ExtResource("2_omicx")
+shader_parameter/direction = Vector2(6, 0)
+shader_parameter/speed_scale = 0.02
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cw27m"]
+shader = ExtResource("2_omicx")
+shader_parameter/direction = Vector2(10, 0)
+shader_parameter/speed_scale = 0.02
+
+[node name="AutoScroller" type="Node2D"]
+script = ExtResource("1_p3cti")
+
+[node name="BackFixedTuxture" type="TextureRect" parent="."]
+offset_top = -45.0
+offset_right = 320.0
+offset_bottom = 195.0
+scale = Vector2(4.00497, 4.00497)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("1_peemv")
+
+[node name="TextureRectFarClouds" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_p3cti")
+offset_top = -45.0
+offset_right = 320.0
+offset_bottom = 195.0
+scale = Vector2(4.00497, 4.00497)
+texture = ExtResource("3_8au8k")
+stretch_mode = 1
+
+[node name="TextureRectNearClouds" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_fgiha")
+offset_top = -45.0
+offset_right = 320.0
+offset_bottom = 195.0
+scale = Vector2(4.00497, 4.00497)
+texture = ExtResource("4_p3cti")
+stretch_mode = 1
+
+[node name="TextureRectFarMountains" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_6s7kk")
+offset_top = -45.0
+offset_right = 320.0
+offset_bottom = 195.0
+scale = Vector2(4.00497, 4.00497)
+texture = ExtResource("5_fgiha")
+stretch_mode = 1
+
+[node name="TextureRectMountains" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_0tob0")
+offset_top = -45.0
+offset_right = 320.0
+offset_bottom = 195.0
+scale = Vector2(4.00497, 4.00497)
+texture = ExtResource("6_6s7kk")
+stretch_mode = 1
+
+[node name="TextureRectTrees" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_cw27m")
+offset_top = -45.0
+offset_right = 320.0
+offset_bottom = 195.0
+scale = Vector2(4.00497, 4.00497)
+texture = ExtResource("7_0tob0")
+stretch_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_p3cti")
+autoplay = true
+
+[node name="Back" type="TextureButton" parent="."]
+offset_left = 24.0
+offset_top = 32.0
+offset_right = 47.0
+offset_bottom = 46.0
+scale = Vector2(6.1879, 4.02131)
+texture_normal = ExtResource("9_8au8k")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 66.0
+offset_top = 44.0
+offset_right = 132.0
+offset_bottom = 80.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("10_p3cti")
+theme_override_font_sizes/font_size = 35
+text = "Back"
+
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

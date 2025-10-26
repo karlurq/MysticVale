@@ -1,0 +1,111 @@
+[gd_scene load_steps=11 format=3 uid="uid://cpg5d8vl4i5no"]
+
+[ext_resource type="Texture2D" uid="uid://lpo203an6he2" path="res://Chap1/Map/Animate_Acc/candleB_01.png" id="1_b6ra8"]
+[ext_resource type="Texture2D" uid="uid://dty76ctqvwuvc" path="res://Chap1/Map/Animate_Acc/candleB_02.png" id="2_2og3x"]
+[ext_resource type="Texture2D" uid="uid://b6cfv4f7ato20" path="res://Chap1/Map/Animate_Acc/candleB_03.png" id="3_7ob3c"]
+[ext_resource type="Texture2D" uid="uid://d0et83mh7bdl2" path="res://Chap1/Map/Animate_Acc/candleB_04.png" id="4_d7t4a"]
+[ext_resource type="Texture2D" uid="uid://dmucdj58gfhcf" path="res://Chap1/Map/Animate_Acc/candleA_01.png" id="5_ldnla"]
+[ext_resource type="Texture2D" uid="uid://sd0fp48lx50h" path="res://Chap1/Map/Animate_Acc/candleA_02.png" id="6_l40uy"]
+[ext_resource type="Texture2D" uid="uid://dm7dg5xacj6fp" path="res://Chap1/Map/Animate_Acc/candleA_03.png" id="7_8iual"]
+[ext_resource type="Texture2D" uid="uid://che2q3mpw2h03" path="res://Chap1/Map/Animate_Acc/candleA_04.png" id="8_b28hu"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ldnla"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_b6ra8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_2og3x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_7ob3c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_d7t4a")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2bj1q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_ldnla")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_l40uy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_8iual")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_b28hu")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+
+[node name="2" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_ldnla")
+autoplay = "default"
+frame_progress = 0.81600326
+
+[node name="1" type="AnimatedSprite2D" parent="."]
+position = Vector2(11, 0)
+sprite_frames = SubResource("SpriteFrames_2bj1q")
+autoplay = "default"
+frame_progress = 0.5029014
+
+[node name="3" type="AnimatedSprite2D" parent="."]
+position = Vector2(22, 0)
+sprite_frames = SubResource("SpriteFrames_ldnla")
+autoplay = "default"
+frame_progress = 0.8369707
+
+[node name="4" type="AnimatedSprite2D" parent="."]
+position = Vector2(41, 0)
+sprite_frames = SubResource("SpriteFrames_2bj1q")
+autoplay = "default"
+frame_progress = 0.1932861
+
+[node name="5" type="AnimatedSprite2D" parent="."]
+position = Vector2(33, 0)
+sprite_frames = SubResource("SpriteFrames_2bj1q")
+autoplay = "default"
+frame_progress = 0.2966041
+
+[node name="6" type="AnimatedSprite2D" parent="."]
+position = Vector2(51.5, 0)
+sprite_frames = SubResource("SpriteFrames_ldnla")
+autoplay = "default"
+frame_progress = 0.6033126
+
+[node name="7" type="AnimatedSprite2D" parent="."]
+position = Vector2(62.5, 0)
+sprite_frames = SubResource("SpriteFrames_2bj1q")
+autoplay = "default"
+frame_progress = 0.5698709
+
+[node name="8" type="AnimatedSprite2D" parent="."]
+position = Vector2(73.5, 0)
+sprite_frames = SubResource("SpriteFrames_ldnla")
+autoplay = "default"
+frame_progress = 0.56576824
+
+[node name="9" type="AnimatedSprite2D" parent="."]
+position = Vector2(92.5, 0)
+sprite_frames = SubResource("SpriteFrames_2bj1q")
+autoplay = "default"
+frame_progress = 0.2365827
+
+[node name="10" type="AnimatedSprite2D" parent="."]
+position = Vector2(84.5, 0)
+sprite_frames = SubResource("SpriteFrames_2bj1q")
+autoplay = "default"
+frame_progress = 0.5444157

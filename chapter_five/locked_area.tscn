@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3 uid="uid://d2w276rhngoym"]
+
+[ext_resource type="FontFile" uid="uid://de7kptvc371c2" path="res://chapter_five/BoldPixels.otf" id="1_1eqvv"]
+[ext_resource type="Script" uid="uid://dhsn4cts8nsw7" path="res://chapter_five/locked_area.gd" id="1_nkb83"]
+[ext_resource type="PackedScene" uid="uid://1ym3vbfqcfwv" path="res://chapter_five/ANOTHERWORLD/outro.tscn" id="2_nmjhv"]
+[ext_resource type="AudioStream" uid="uid://c3fufxixouk6s" path="res://chapter_five/sfx/door_rattle_01-102296.mp3" id="3_d11mk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nkb83"]
+size = Vector2(54, 46)
+
+[node name="LockedArea" type="Node2D"]
+script = ExtResource("1_nkb83")
+next_scene = ExtResource("2_nmjhv")
+
+[node name="LockedZone" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LockedZone"]
+shape = SubResource("RectangleShape2D_nkb83")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -75.0
+offset_top = -48.0
+offset_right = 62.0
+offset_bottom = -25.0
+theme_override_fonts/font = ExtResource("1_1eqvv")
+theme_override_font_sizes/font_size = 16
+text = "You're not done yet."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="lockeddoor" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_d11mk")

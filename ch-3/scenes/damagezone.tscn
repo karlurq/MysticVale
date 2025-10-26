@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://cudkxgtpfhsad"]
+
+[ext_resource type="Script" uid="uid://got738fwhqel" path="res://ch-3/scenes/damagezone.gd" id="1_65pq1"]
+
+[node name="damagezone" type="Area2D"]
+script = ExtResource("1_65pq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+
+[node name="DamageTimer" type="Timer" parent="."]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="timeout" from="DamageTimer" to="." method="_on_damage_timer_timeout"]

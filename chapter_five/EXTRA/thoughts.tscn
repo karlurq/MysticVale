@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3 uid="uid://buf1opit0qt6x"]
+
+[ext_resource type="Script" uid="uid://d26fg0cfcgk5n" path="res://EXTRA/thoughts.gd" id="1_1ockb"]
+[ext_resource type="Script" uid="uid://c7jjs4qdsfqf8" path="res://panel_2.gd" id="1_g1lcg"]
+[ext_resource type="FontFile" uid="uid://bvyv6df1j22x3" path="res://BoldPixels.otf" id="3_jbwg6"]
+[ext_resource type="PackedScene" uid="uid://bb1xwaqce8p17" path="res://checkpoint.tscn" id="4_v6wwg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7pc44"]
+size = Vector2(88, 70)
+
+[node name="thoughts" type="Node2D"]
+script = ExtResource("1_1ockb")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(131, 36)
+shape = SubResource("RectangleShape2D_7pc44")
+
+[node name="Dialogue" type="CanvasLayer" parent="."]
+
+[node name="Panel2" type="Panel" parent="Dialogue"]
+offset_left = 98.0
+offset_top = 422.0
+offset_right = 1168.0
+offset_bottom = 681.0
+script = ExtResource("1_g1lcg")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Dialogue"]
+offset_left = 120.0
+offset_top = 434.0
+offset_right = 1143.0
+offset_bottom = 672.0
+theme_override_fonts/normal_font = ExtResource("3_jbwg6")
+theme_override_font_sizes/normal_font_size = 45
+
+[node name="Label" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="checkpoint" parent="." instance=ExtResource("4_v6wwg")]
+position = Vector2(21, -506)

@@ -1,0 +1,102 @@
+[gd_scene load_steps=11 format=3 uid="uid://3deoivax7wo7"]
+
+[ext_resource type="Script" uid="uid://cgu0wwjji3g74" path="res://HUD_visual.gd" id="1_37p78"]
+[ext_resource type="Texture2D" uid="uid://dyqemfskukbsc" path="res://chapter_five/ENEMIES/spider spritesheets/MonedaD.png" id="2_coin"]
+[ext_resource type="FontFile" uid="uid://ctd503uuyya12" path="res://MainMenu/Font/MedievalSharp-Regular.ttf" id="3_8sq4i"]
+[ext_resource type="FontFile" uid="uid://ckt30e4vlegos" path="res://MainMenu/Font/NotoSerifJP-Medium.ttf" id="4_640wx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_64ctp"]
+atlas = ExtResource("2_coin")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8sq4i"]
+atlas = ExtResource("2_coin")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_640wx"]
+atlas = ExtResource("2_coin")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a2258"]
+atlas = ExtResource("2_coin")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1xsix"]
+atlas = ExtResource("2_coin")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rftc2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_64ctp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8sq4i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_640wx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a2258")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1xsix")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_37p78")
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+offset_left = 20.0
+offset_top = 15.0
+offset_right = 170.0
+offset_bottom = 27.0
+max_value = 5.0
+value = 5.0
+rounded = true
+show_percentage = false
+
+[node name="StaminaBar" type="ProgressBar" parent="."]
+offset_left = 20.0
+offset_top = 32.0
+offset_right = 170.0
+offset_bottom = 44.0
+max_value = 5.0
+value = 5.0
+rounded = true
+show_percentage = false
+
+[node name="CoinIcon" type="AnimatedSprite2D" parent="."]
+position = Vector2(28, 58)
+scale = Vector2(1.2, 1.2)
+sprite_frames = SubResource("SpriteFrames_rftc2")
+autoplay = "default"
+frame_progress = 0.71144074
+
+[node name="CoinLabel" type="Label" parent="."]
+offset_left = 45.0
+offset_top = 51.0
+offset_right = 85.0
+offset_bottom = 74.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_8sq4i")
+theme_override_font_sizes/font_size = 20
+text = "0"
+
+[node name="QuestLabel" type="Label" parent="."]
+offset_left = 20.0
+offset_top = 74.0
+offset_right = 212.0
+offset_bottom = 101.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("4_640wx")
+theme_override_font_sizes/font_size = 8
+text = "Quest: Collect every coin hidden across the land. 
+Only then will the ancient portal open once more."

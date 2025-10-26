@@ -1,0 +1,79 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3 uid="uid://c6oll8gkpu3qh"]
+
+[ext_resource type="Texture2D" uid="uid://b54f8awwesnp7" path="res://Chap1/UI/04.png" id="1_54osj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t722l"]
+atlas = ExtResource("1_54osj")
+region = Rect2(240, 96, 48, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_12nja"]
+atlas = ExtResource("1_54osj")
+region = Rect2(192, 96, 48, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_38qcl"]
+atlas = ExtResource("1_54osj")
+region = Rect2(144, 96, 48, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4cgdo"]
+atlas = ExtResource("1_54osj")
+region = Rect2(96, 96, 48, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_54osj"]
+atlas = ExtResource("1_54osj")
+region = Rect2(288, 96, 48, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1q1iw"]
+atlas = ExtResource("1_54osj")
+region = Rect2(48, 96, 48, 16)
+
+[resource]
+resource_name = "Stamina"
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t722l")
+}],
+"loop": true,
+"name": &"20%",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_12nja")
+}],
+"loop": true,
+"name": &"40%",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_38qcl")
+}],
+"loop": true,
+"name": &"60%",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4cgdo")
+}],
+"loop": true,
+"name": &"80%",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_54osj")
+}],
+"loop": true,
+"name": &"empty",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1q1iw")
+}],
+"loop": true,
+"name": &"full",
+"speed": 5.0
+}]

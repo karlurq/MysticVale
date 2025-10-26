@@ -1,0 +1,224 @@
+extends CharacterBody2D
+
+const SPEED = 200.0
+const RUN_SPEED = 340.0
+const JUMP_VELOCITY = -400.0
+const DASH_SPEED = 450.0
+const DASH_DURATION = 0.5
+
+@export var platform_layer := 4
+@export var unlocked_weapons: Array = ["knife"]  # Note: This is not used for switching anymore
+
+@onready var sprite: AnimatedSprite2D = $Sprite2D
+@onready var camera = $Camera2D
+@onready var attack_area: Area2D = $attackarea
+@onready var damagezone = $damagezone
+@onready var tilemap = $accessibleplat
+@onready var walk_sfx = $WalkSFX
+@onready var melee_sfx = $KnifeSFX
+@onready var weapon_holder = $WeaponHolder
+@onready var hud: Node = $HUD
+@onready var death_sfx = $DeathSFX
+@onready var hurt_sfx = $HurtSFX
+@onready var heavy_sfx = $HeavySFX
+@onready var jump_sfx = $JumpSFX
+@onready var dash_sfx = $DashSFX
+
+var is_dashing = false
+var dash_time = 0.0
+var dash_direction = 0.0
+
+var is_attacking = false
+var attack_timer = 0.5
+var attack_duration = 1.0
+var current_weapon = "knife"  # Starts with knife
+var weapon_damage = {
+	"knife": 5,
+	"morningstar": 15
+}
+
+var max_health = 100
+var current_health = max_health
+var max_stamina = 100
+var current_stamina = max_stamina
+var is_dead = false
+var is_invincible = false
+
+var respawn_position: Vector2
+var inventory: Array = []
+
+func _ready() -> void:
+	var spawn_point = get_tree().get_current_scene().get_node("respawn")
+	respawn_position = spawn_point.global_position
+	attack_area.monitoring = false
+	attack_area.body_entered.connect(_on_attackarea_body_entered)
+	var dangerzone = get_tree().get_current_scene().get_node_or_null("dangerzone")
+	if dangerzone:
+		dangerzone.body_entered.connect(_on_dangerzone_body_entered)
+
+func _physics_process(delta: float) -> void:
+	# Movement, attack, dash logic
+	if is_dashing:
+		dash_time -= delta
+		if dash_time <= 0:
+			is_dashing = false
+
+	if attack_timer > 0:
+		attack_timer -= delta
+	else:
+		is_attacking = false
+
+	if is_invincible or is_dead:
+		return
+
+	if Input.is_action_just_pressed("attack") and !is_attacking:
+		is_attacking = true
+		attack_timer = attack_duration
+		perform_attack()
+
+	# Simplified weapon switching: Toggle between "knife" and "morningstar"
+	if Input.is_action_just_pressed("switch"):  # Your "switch" button, e.g., Q key
+		if current_weapon == "knife":
+			current_weapon = "morningstar"  # Upgrade to morningstar
+		elif current_weapon == "morningstar":
+			current_weapon = "knife"  # Switch back to knife
+
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+
+	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+		if jump_sfx:
+			jump_sfx.play()
+		velocity.y = JUMP_VELOCITY
+
+	if Input.is_action_just_pressed("dash") and not is_dashing:
+		dash_direction = Input.get_axis("ui_left", "ui_right")
+		if dash_direction != 0:
+			is_dashing = true
+			if dash_sfx:
+				dash_sfx.play()
+			dash_time = DASH_DURATION
+
+	var is_running = Input.is_action_pressed("run")
+	var current_speed = RUN_SPEED if is_running else SPEED
+	var direction := Input.get_axis("ui_left", "ui_right")
+
+	if is_dashing:
+		velocity.x = dash_direction * DASH_SPEED
+	elif direction:
+		velocity.x = direction * current_speed
+	else:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+
+	move_and_slide()
+
+	if velocity.x != 0:
+		sprite.flip_h = velocity.x > 0
+
+	if direction != 0 and is_on_floor():
+		if not walk_sfx.playing:
+			walk_sfx.play()
+		walk_sfx.pitch_scale = 1.5 if is_running else 1.0
+	else:
+		walk_sfx.stop()
+
+	# Animation logic (unchanged)
+	if not is_dead:
+		if not is_on_floor():
+			if velocity.y > 0 and sprite.sprite_frames.has_animation("fall"):
+				sprite.play("fall")
+			else:
+				sprite.play("jump")
+		elif is_dashing and sprite.sprite_frames.has_animation("dash_front"):
+			sprite.play("dash_front")
+		elif is_attacking:
+			var attack_anim = get_attack_animation()
+			if sprite.sprite_frames.has_animation(attack_anim):
+				sprite.play(attack_anim)
+		elif direction:
+			if is_running and sprite.sprite_frames.has_animation("run"):
+				sprite.play("run")
+			else:
+				sprite.play("walk")
+		else:
+			sprite.play("default")
+
+func _process(delta: float):
+	if hud:
+		hud.set_health(current_health, max_health)
+		hud.set_stamina(current_stamina, max_stamina)
+
+# Attack functions
+func perform_attack():
+	is_attacking = true
+	var attack_anim = get_attack_animation()
+	if sprite.sprite_frames.has_animation(attack_anim):
+		sprite.play(attack_anim)
+		
+	if current_weapon == "knife" and melee_sfx:
+		melee_sfx.play()
+	elif current_weapon == "morningstar" and heavy_sfx:
+		await get_tree().create_timer(0.5).timeout
+		heavy_sfx.play()
+	
+	attack_area.monitoring = true
+	await get_tree().create_timer(0.15).timeout
+	attack_area.monitoring = false
+	await sprite.animation_finished
+	is_attacking = false
+	if velocity.x == 0 and is_on_floor():
+		sprite.play("default")
+
+func _on_attackarea_body_entered(body: Node2D) -> void:
+	if is_attacking and body.is_in_group("enemy") and body.has_method("take_damage"):
+		var dmg = weapon_damage.get(current_weapon, 5)
+		body.take_damage(dmg)
+
+# Damage / Death
+func take_damage(amount: int) -> void:
+	if is_dead or is_invincible:
+		return
+	current_health -= amount
+	if current_health <= 0:
+		is_dead = true
+		die()
+	else:
+		is_invincible = true
+		
+		if hurt_sfx:
+			hurt_sfx.play()
+		
+		if sprite.sprite_frames.has_animation("hurt"):
+			sprite.play("hurt")
+		await sprite.animation_finished
+		is_invincible = false
+
+func die():
+	is_dead = true
+	
+	if death_sfx:
+		death_sfx.play()
+		
+	velocity = Vector2.ZERO
+	sprite.play("death")
+	await get_tree().create_timer(2).timeout
+	respawn()
+	is_dead = false
+
+func respawn():
+	global_position = respawn_position
+	current_health = max_health
+
+# Weapon
+func get_attack_animation() -> String:
+	match current_weapon:
+		"knife":
+			return "knife_attack"
+		"morningstar":
+			return "morningstar_attack"
+		_:
+			return "knife_attack"
+
+func _on_dangerzone_body_entered(body: Node2D) -> void:
+	if body == self and not is_dead:
+		die()

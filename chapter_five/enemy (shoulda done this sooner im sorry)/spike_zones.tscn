@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://crvlin0gdux5t"]
+
+[ext_resource type="Script" uid="uid://hgpil17ls5g2" path="res://enemy (shoulda done this sooner im sorry)/spike_zones.gd" id="1_bjmft"]
+
+[node name="SpikeZones" type="Area2D"]
+script = ExtResource("1_bjmft")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+
+[node name="DamageTimer" type="Timer" parent="."]
+wait_time = 0.054
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

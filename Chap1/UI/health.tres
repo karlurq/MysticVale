@@ -1,0 +1,79 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3 uid="uid://d3hs751okqn0y"]
+
+[ext_resource type="Texture2D" uid="uid://b54f8awwesnp7" path="res://Chap1/UI/04.png" id="1_qvd3e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2xqpd"]
+atlas = ExtResource("1_qvd3e")
+region = Rect2(240, 64, 48, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yiqa0"]
+atlas = ExtResource("1_qvd3e")
+region = Rect2(192, 64, 48, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_88u8n"]
+atlas = ExtResource("1_qvd3e")
+region = Rect2(144, 64, 48, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p15de"]
+atlas = ExtResource("1_qvd3e")
+region = Rect2(96, 64, 48, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qvd3e"]
+atlas = ExtResource("1_qvd3e")
+region = Rect2(288, 64, 48, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vpn02"]
+atlas = ExtResource("1_qvd3e")
+region = Rect2(48, 64, 48, 16)
+
+[resource]
+resource_name = "Health"
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2xqpd")
+}],
+"loop": true,
+"name": &"20%",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yiqa0")
+}],
+"loop": true,
+"name": &"40%",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_88u8n")
+}],
+"loop": true,
+"name": &"60%",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p15de")
+}],
+"loop": true,
+"name": &"80%",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qvd3e")
+}],
+"loop": true,
+"name": &"empty",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vpn02")
+}],
+"loop": true,
+"name": &"full",
+"speed": 5.0
+}]

@@ -1,0 +1,101 @@
+[gd_scene load_steps=14 format=3 uid="uid://c5jq8r7x3m4n1"]
+
+[ext_resource type="Script" uid="uid://bcn0a50bb1gk0" path="res://Portal.gd" id="1_portal"]
+[ext_resource type="Texture2D" uid="uid://cwig6rmps7a8i" path="res://Dimensional_Portal.png" id="2_ef3v5"]
+[ext_resource type="FontFile" uid="uid://bcx2o3uqgwtju" path="res://intro/font/Jersey10-Regular.ttf" id="3_grrij"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_grrij"]
+atlas = ExtResource("2_ef3v5")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6r214"]
+atlas = ExtResource("2_ef3v5")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2pgh4"]
+atlas = ExtResource("2_ef3v5")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wtc1a"]
+atlas = ExtResource("2_ef3v5")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w8rct"]
+atlas = ExtResource("2_ef3v5")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r8kna"]
+atlas = ExtResource("2_ef3v5")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0a7dg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_grrij")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6r214")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2pgh4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wtc1a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w8rct")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r8kna")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_portal"]
+radius = 50.0
+
+[sub_resource type="Gradient" id="Gradient_portal"]
+colors = PackedColorArray(0.3, 0.6, 1, 1, 0.3, 0.6, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_portal"]
+gradient = SubResource("Gradient_portal")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Portal" type="Area2D"]
+script = ExtResource("1_portal")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_0a7dg")
+autoplay = "default"
+frame_progress = 0.6719486
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_portal")
+
+[node name="InnerGlow" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(0.5, 0.8, 1, 0.6)
+texture = SubResource("GradientTexture2D_portal")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -60.0
+offset_top = -90.0
+offset_right = 60.0
+offset_bottom = -67.0
+theme_override_fonts/font = ExtResource("3_grrij")
+text = "Press [E] to enter"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+autoplay = "idle"
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true

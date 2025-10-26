@@ -1,0 +1,250 @@
+[gd_scene load_steps=34 format=3 uid="uid://c3idsj77kmk8h"]
+
+[ext_resource type="Script" uid="uid://dmldrjqcmxnn5" path="res://MainMenu/Scripts/main_menu.gd" id="1_ebqx3"]
+[ext_resource type="Texture2D" uid="uid://cidgla3oqkmoa" path="res://MainMenu/BG/MainMenuBG/sky.png" id="2_yjycl"]
+[ext_resource type="Shader" uid="uid://dltq7g8akjoqt" path="res://auto_scroller.gdshader" id="3_r5fou"]
+[ext_resource type="Texture2D" uid="uid://bbw3l7ns3qacb" path="res://MainMenu/BG/MainMenuBG/far-clouds.png" id="4_42hba"]
+[ext_resource type="Texture2D" uid="uid://nei8g3fblyr7" path="res://MainMenu/BG/MainMenuBG/near-clouds.png" id="5_mryoe"]
+[ext_resource type="Texture2D" uid="uid://bcnsdxg457gf4" path="res://MainMenu/BG/MainMenuBG/far-mountains.png" id="6_d1yiw"]
+[ext_resource type="Texture2D" uid="uid://cub65x0y0ym76" path="res://MainMenu/BG/MainMenuBG/mountains.png" id="7_l4kf3"]
+[ext_resource type="Texture2D" uid="uid://dxjs1s2ge2yl0" path="res://MainMenu/BG/MainMenuBG/trees.png" id="8_4bwnn"]
+[ext_resource type="AudioStream" uid="uid://dqp13yh5klvku" path="res://MainMenu/magic cliffs.ogg" id="9_yjhla"]
+[ext_resource type="FontFile" uid="uid://cgd53mytwxn2m" path="res://MainMenu/settings_menu/assets/font/Jacquard12-Regular.ttf" id="10_cif0x"]
+[ext_resource type="Texture2D" uid="uid://dkovc04hna0q3" path="res://MainMenu/UI/MainMenuUI/fc729.png" id="11_dcmgs"]
+[ext_resource type="Texture2D" uid="uid://c617unchxj6ul" path="res://MainMenu/UI/MainMenuUI/fc98.png" id="13_fyvli"]
+[ext_resource type="Texture2D" uid="uid://bsymk0uykbhno" path="res://MainMenu/UI/MainMenuUI/fc2.png" id="14_y7r1m"]
+[ext_resource type="Texture2D" uid="uid://c66f31djukfqo" path="res://chapter_five/ANOTHERWORLD/fc24.png" id="14_yjhla"]
+[ext_resource type="Texture2D" uid="uid://bd3x1n3u5fx1q" path="res://MainMenu/BG/texture/tileset.png" id="16_ovbpu"]
+[ext_resource type="Texture2D" uid="uid://suqhevht51o6" path="res://MainMenu/BG/update-removebg-preview.png" id="17_pbidi"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jv7m2"]
+shader = ExtResource("3_r5fou")
+shader_parameter/direction = Vector2(1, 0)
+shader_parameter/speed_scale = 0.02
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qattk"]
+shader = ExtResource("3_r5fou")
+shader_parameter/direction = Vector2(3, 0)
+shader_parameter/speed_scale = 0.02
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_maog4"]
+shader = ExtResource("3_r5fou")
+shader_parameter/direction = Vector2(6, 0)
+shader_parameter/speed_scale = 0.02
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cpwus"]
+shader = ExtResource("3_r5fou")
+shader_parameter/direction = Vector2(6, 0)
+shader_parameter/speed_scale = 0.02
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vc8l8"]
+shader = ExtResource("3_r5fou")
+shader_parameter/direction = Vector2(10, 0)
+shader_parameter/speed_scale = 0.02
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_riqfo"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2x1g0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7467j"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8e205"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fh7cp"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rrcx7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_if7li"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_loo7a"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7v4os"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yxkem"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_riqfo"]
+texture = ExtResource("16_ovbpu")
+0:3/0 = 0
+1:3/0 = 0
+0:4/0 = 0
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:4/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_yxkem"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_riqfo")
+
+[node name="AutoScroller" type="Node2D"]
+script = ExtResource("1_ebqx3")
+
+[node name="BackFixedTuxture" type="TextureRect" parent="."]
+offset_top = -45.0
+offset_right = 320.0
+offset_bottom = 195.0
+scale = Vector2(4.00497, 4.00497)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("2_yjycl")
+
+[node name="TextureRectFarClouds" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_jv7m2")
+offset_top = -45.0
+offset_right = 320.0
+offset_bottom = 195.0
+scale = Vector2(4.00497, 4.00497)
+texture = ExtResource("4_42hba")
+stretch_mode = 1
+
+[node name="TextureRectNearClouds" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_qattk")
+offset_top = -45.0
+offset_right = 320.0
+offset_bottom = 195.0
+scale = Vector2(4.00497, 4.00497)
+texture = ExtResource("5_mryoe")
+stretch_mode = 1
+
+[node name="TextureRectFarMountains" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_maog4")
+offset_top = -45.0
+offset_right = 320.0
+offset_bottom = 195.0
+scale = Vector2(4.00497, 4.00497)
+texture = ExtResource("6_d1yiw")
+stretch_mode = 1
+
+[node name="TextureRectMountains" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_cpwus")
+offset_top = -45.0
+offset_right = 320.0
+offset_bottom = 195.0
+scale = Vector2(4.00497, 4.00497)
+texture = ExtResource("7_l4kf3")
+stretch_mode = 1
+
+[node name="TextureRectTrees" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_vc8l8")
+offset_top = -45.0
+offset_right = 320.0
+offset_bottom = 195.0
+scale = Vector2(4.00497, 4.00497)
+texture = ExtResource("8_4bwnn")
+stretch_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_yjhla")
+autoplay = true
+parameters/looping = true
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI"]
+layout_mode = 1
+offset_left = 22.0
+offset_top = 260.00003
+offset_right = 529.0
+offset_bottom = 841.0
+scale = Vector2(0.9406931, 0.8825209)
+
+[node name="Load_Button" type="Button" parent="UI/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_pressed_color = Color(0.735358, 0, 0.140463, 1)
+theme_override_colors/font_hover_color = Color(0.737255, 0, 0.141176, 1)
+theme_override_fonts/font = ExtResource("10_cif0x")
+theme_override_font_sizes/font_size = 90
+theme_override_icons/icon = ExtResource("11_dcmgs")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_riqfo")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_2x1g0")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_7467j")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_8e205")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_fh7cp")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_rrcx7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_if7li")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_loo7a")
+text = "Play"
+alignment = 0
+
+[node name="Chapter_Button" type="Button" parent="UI/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_pressed_color = Color(0.735358, 0, 0.140463, 1)
+theme_override_colors/font_hover_color = Color(0.737255, 0, 0.141176, 1)
+theme_override_fonts/font = ExtResource("10_cif0x")
+theme_override_font_sizes/font_size = 90
+theme_override_icons/icon = ExtResource("13_fyvli")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_7v4os")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_2x1g0")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_7467j")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_8e205")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_fh7cp")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_rrcx7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_if7li")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_loo7a")
+text = "Chapters"
+alignment = 0
+
+[node name="Settings_Button" type="Button" parent="UI/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_pressed_color = Color(0.735358, 0, 0.140463, 1)
+theme_override_colors/font_hover_color = Color(0.737255, 0, 0.141176, 1)
+theme_override_fonts/font = ExtResource("10_cif0x")
+theme_override_font_sizes/font_size = 90
+theme_override_icons/icon = ExtResource("14_y7r1m")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_7v4os")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_2x1g0")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_7467j")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_8e205")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_fh7cp")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_rrcx7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_if7li")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_loo7a")
+text = "Settings"
+alignment = 0
+
+[node name="Quit" type="Button" parent="UI/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_pressed_color = Color(0.735358, 0, 0.140463, 1)
+theme_override_colors/font_hover_color = Color(0.737255, 0, 0.141176, 1)
+theme_override_fonts/font = ExtResource("10_cif0x")
+theme_override_font_sizes/font_size = 90
+theme_override_icons/icon = ExtResource("14_yjhla")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_yxkem")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_2x1g0")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_7467j")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_8e205")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_fh7cp")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_rrcx7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_if7li")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_loo7a")
+text = "Quit"
+alignment = 0
+
+[node name="TileMap" type="TileMap" parent="."]
+scale = Vector2(2.5, 2.5)
+tile_set = SubResource("TileSet_yxkem")
+rendering_quadrant_size = 64
+format = 2
+layer_0/tile_data = PackedInt32Array(1114112, 0, 4, 1114113, 0, 4, 1114114, 0, 4, 1114115, 0, 4, 1114116, 0, 4, 1114117, 0, 4, 1114118, 0, 4, 1114119, 0, 4, 1114120, 0, 4, 1114121, 0, 4, 1114122, 0, 4, 1114123, 0, 4, 1114124, 0, 4, 1114125, 0, 4, 1114126, 0, 4, 1114127, 0, 4, 1114128, 0, 4, 1114129, 0, 4, 1114130, 0, 4, 1114131, 0, 4, 1114132, 0, 4, 1114133, 0, 4, 1114134, 0, 4, 1114135, 0, 4, 1114136, 0, 4, 1114137, 0, 4, 1114138, 0, 4, 1114139, 0, 4, 1114140, 0, 4, 1114141, 0, 4, 1114142, 0, 4, 1114143, 0, 4, 1114144, 0, 4, 1179647, 0, 4, 1114111, 0, 4, 1245183, 0, 4, 1048576, 0, 4, 1179648, 0, 4, 1048577, 0, 4, 1179649, 0, 4, 1048578, 0, 4, 1179650, 0, 4, 1048579, 0, 4, 1179651, 0, 4, 1048580, 0, 4, 1179652, 0, 4, 1048581, 0, 4, 1179653, 0, 4, 1048582, 0, 4, 1179654, 0, 4, 1048583, 0, 4, 1179655, 0, 4, 1048584, 0, 4, 1179656, 0, 4, 1048585, 0, 4, 1179657, 0, 4, 1048586, 0, 4, 1179658, 0, 4, 1048587, 0, 4, 1179659, 0, 4, 1048588, 0, 4, 1179660, 0, 4, 1048589, 0, 4, 1179661, 0, 4, 1048590, 0, 4, 1179662, 0, 4, 1048591, 0, 4, 1179663, 0, 4, 1048592, 0, 4, 1179664, 0, 4, 1048593, 0, 4, 1179665, 0, 4, 1048594, 0, 4, 1179666, 0, 4, 1048595, 0, 4, 1179667, 0, 4, 1048596, 0, 4, 1179668, 0, 4, 1048597, 0, 4, 1179669, 0, 4, 1048598, 0, 4, 1179670, 0, 4, 1048599, 0, 4, 1179671, 0, 4, 1048600, 0, 4, 1179672, 0, 4, 1048601, 0, 4, 1179673, 0, 4, 1048602, 0, 4, 1179674, 0, 4, 1048603, 0, 4, 1179675, 0, 4, 1048604, 0, 4, 1179676, 0, 4, 1048605, 0, 4, 1179677, 0, 4, 1048606, 0, 4, 1179678, 0, 4, 1048607, 0, 4, 1179679, 0, 4, 1048608, 0, 4, 1179680, 0, 4)
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_left = -190.0
+offset_top = -38.0
+offset_right = 751.3333
+offset_bottom = 315.0
+mouse_filter = 2
+texture = ExtResource("17_pbidi")
+
+[connection signal="pressed" from="UI/VBoxContainer/Load_Button" to="." method="_on_load_button_pressed"]
+[connection signal="pressed" from="UI/VBoxContainer/Chapter_Button" to="." method="_on_chapter_button_pressed"]
+[connection signal="pressed" from="UI/VBoxContainer/Settings_Button" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="UI/VBoxContainer/Quit" to="." method="_on_shop_pressed"]

@@ -1,0 +1,84 @@
+# Godot 4+ specific ignores
+.godot/
+.import/
+
+# Godot-specific
+*.translation
+*.import
+*.remap
+
+# Imported translations (automatically generated from CSV files)
+*.translation
+
+# Mono-specific ignores
+.mono/
+data_*/
+mono_crash.*.json
+
+# System/tool-specific ignores
+.DS_Store
+*.swp
+*.swo
+*~
+.fscache
+*.x86_64
+*.x86
+*.pck
+*.so
+*.dll
+*.dylib
+
+# Build artifacts
+builds/
+build/
+bin/
+obj/
+export/
+export_presets.cfg
+
+# Logs and databases
+*.log
+*.sql
+*.sqlite
+
+# OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# IDE/Editor folders
+.vscode/
+.idea/
+*.code-workspace
+
+# Temporary files
+*.tmp
+*~
+*.bak
+*.swp
+*.swo
+
+# Exported executables (you can remove this if you want to track builds)
+*.exe
+*.pck
+*.zip
+*.apk
+*.dmg
+*.app
+
+# User-specific files
+user://
+
+# Audio cache files
+*.sample
+
+# Video files (if you have large videos)
+*.mp4
+*.mov
+*.avi
+*.webm
+
+# Large binary assets (uncomment if you have many large files)
+# *.wav
+# *.ogg

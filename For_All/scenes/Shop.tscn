@@ -1,0 +1,122 @@
+[gd_scene load_steps=14 format=3 uid="uid://eov5r70dcheq"]
+
+[ext_resource type="Texture2D" uid="uid://dgf1hde2r5tli" path="res://For_All/Assets/shop/shop_anim.png" id="1_pyknj"]
+[ext_resource type="Script" uid="uid://r35uyt6l47v1" path="res://For_All/scenes/dialogue_interactable.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://7w8wl23dwltn" path="res://For_All/guide.tres" id="2_oiqx5"]
+[ext_resource type="FontFile" uid="uid://bcx2o3uqgwtju" path="res://intro/font/Jersey10-Regular.ttf" id="3_rwuox"]
+[ext_resource type="FontFile" uid="uid://ivack1q7ea01" path="res://MainMenu/Font/04B_03__.TTF" id="5_igrxj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0nqsj"]
+atlas = ExtResource("1_pyknj")
+region = Rect2(0, 0, 118, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d3laa"]
+atlas = ExtResource("1_pyknj")
+region = Rect2(118, 0, 118, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8vqa1"]
+atlas = ExtResource("1_pyknj")
+region = Rect2(236, 0, 118, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2rm1s"]
+atlas = ExtResource("1_pyknj")
+region = Rect2(354, 0, 118, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j7stq"]
+atlas = ExtResource("1_pyknj")
+region = Rect2(472, 0, 118, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_clqej"]
+atlas = ExtResource("1_pyknj")
+region = Rect2(590, 0, 118, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rqmrw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0nqsj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d3laa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8vqa1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2rm1s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j7stq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_clqej")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_shop"]
+size = Vector2(111, 100)
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+z_index = 100
+script = ExtResource("1_script")
+speaker_name = "Shopkeeper"
+dialogue_lines = Array[String](["Welcome! Come in, come in! Looking to buy something?", "...Oh. Right. I, uh... I don't actually have anything to sell yet.", "The supplier never showed up. Third time this month!", "I keep telling them, 'I run a SHOP, not a museum!' But do they listen? Nooo.", "Anyway, feel free to... look around? There's dust. Lots of dust.", "Hey, at least the air is free! Take as much as you want.", "Come back later—maybe I'll actually have something by then. Maybe."])
+dialogue_background = ExtResource("2_oiqx5")
+dialogue_font = ExtResource("3_rwuox")
+dialogue_font_size = 25
+dialogue_font_color = Color(0, 0, 0, 1)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+z_index = 100
+sprite_frames = SubResource("SpriteFrames_rqmrw")
+autoplay = "default"
+frame_progress = 0.1813243
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0.5, 18)
+shape = SubResource("RectangleShape2D_shop")
+
+[node name="Label" type="Label" parent="."]
+z_index = 100
+offset_left = -72.0
+offset_top = -65.0
+offset_right = 79.0
+offset_bottom = -42.0
+theme_override_fonts/font = ExtResource("5_igrxj")
+theme_override_font_sizes/font_size = 16
+text = "Press [E] to interact"
+horizontal_alignment = 1
+
+[node name="Dialogue" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Panel" type="Panel" parent="Dialogue"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = 100.0
+offset_right = 220.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Dialogue/Panel"]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1

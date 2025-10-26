@@ -1,0 +1,114 @@
+extends CharacterBody2D
+
+@export var damage := 10
+@export var max_health := 50
+@export var move_speed := 120  # Note: Not used in this script, as the bat doesn't move
+@export var attack_cooldown := 1.2
+
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var damage_zone: Area2D = $DamageZone
+@onready var attack_sfx: AudioStreamPlayer2D = $AttackSFX
+@onready var death_sfx: AudioStreamPlayer2D = $DeathSFX
+
+var current_health := max_health
+var is_dead := false
+var is_attacking := false
+var is_hurt := false
+var player_in_range := false
+var can_attack := true
+
+func _ready():
+	# Set up one-way collision: Assuming layer 2 is for enemies, and layer 1 is for ground/player
+	# This makes the bat not collide with layer 1 (e.g., ground or player), allowing one-way passage
+	# Adjust layer numbers in Godot editor based on your project settings
+	set_collision_layer_value(2, true)  # Put bat on layer 2 (enemies)
+	set_collision_mask_value(1, false)  # Don't collide with layer 1 (e.g., ground or player)
+	
+	if damage_zone:
+		damage_zone.body_entered.connect(_on_damage_zone_body_entered)
+		damage_zone.body_exited.connect(_on_damage_zone_body_exited)
+	else:
+		push_error("DamageZone not found!")
+	
+	play_animation("sleep")
+
+func _physics_process(_delta: float) -> void:
+	if is_dead:
+		return
+
+	# Float in place; only play animations or attack
+	if player_in_range and not is_attacking and can_attack:
+		attack_player()
+	elif not player_in_range and not is_attacking and not is_hurt:
+		play_animation("idle_fly")
+
+func _on_damage_zone_body_entered(body: Node) -> void:
+	if body.is_in_group("character"):
+		player_in_range = true
+		# Play wake_up animation when player is detected
+		if sprite.sprite_frames.has_animation("wake_up"):
+			play_animation("wake_up")
+			await sprite.animation_finished  # Wait for the animation to finish before proceeding
+
+func _on_damage_zone_body_exited(body: Node) -> void:
+	if body.is_in_group("character"):
+		player_in_range = false
+		if not is_dead and not is_attacking and not is_hurt:
+			play_animation("sleep")
+
+func attack_player() -> void:
+	is_attacking = true
+	can_attack = false
+	play_animation("attack")
+
+	# Play attack SFX after 0.3s
+	if attack_sfx:
+		await get_tree().create_timer(0.3).timeout
+		attack_sfx.play()
+
+	await sprite.animation_finished
+
+	if not is_dead:
+		var bodies = damage_zone.get_overlapping_bodies()
+		for b in bodies:
+			if b.is_in_group("character") and b.has_method("take_damage"):
+				b.take_damage(damage)
+
+	is_attacking = false
+	if not player_in_range and not is_dead:
+		play_animation("idle_fly")
+
+	await get_tree().create_timer(attack_cooldown).timeout
+	can_attack = true
+
+func take_damage(amount: int) -> void:
+	if is_dead:
+		return
+	current_health -= amount
+	is_hurt = true
+	if sprite.sprite_frames.has_animation("hurt"):
+		play_animation("hurt")
+	await sprite.animation_finished
+	is_hurt = false
+
+	if current_health <= 0:
+		die()
+	else:
+		if not player_in_range:
+			play_animation("sleep")
+		else:
+			play_animation("idle_fly")
+
+func die() -> void:
+	is_dead = true
+	if death_sfx:
+		death_sfx.play()
+	play_animation("death")
+	await sprite.animation_finished
+	queue_free()
+
+func play_animation(anim_name: String) -> void:
+	if not sprite or not sprite.sprite_frames:
+		return
+	if sprite.sprite_frames.has_animation(anim_name) and sprite.animation != anim_name:
+		sprite.play(anim_name)

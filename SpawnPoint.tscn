@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://ccfxyuuxhyva3"]
+
+[ext_resource type="Script" uid="uid://dufpmrkf5il6c" path="res://SpawnPoint.gd" id="1_sp"]
+
+[node name="SpawnPoint" type="Node2D"]
+script = ExtResource("1_sp")
+player_scale = 0.5

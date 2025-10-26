@@ -1,0 +1,757 @@
+[gd_scene load_steps=18 format=3 uid="uid://rb5bwlimtw8a"]
+
+[ext_resource type="Script" uid="uid://5a5mxiavfuxh" path="res://intro/intro.gd" id="1_u2rf6"]
+[ext_resource type="Texture2D" uid="uid://cjiarggrunwo6" path="res://intro/PICTURES/intro1.png" id="2_dpxxx"]
+[ext_resource type="Texture2D" uid="uid://dg6vo052aphx7" path="res://intro/PICTURES/intro2.png" id="3_dk2oa"]
+[ext_resource type="Texture2D" uid="uid://c4ut8rdgn1gcd" path="res://intro/PICTURES/intro3.png" id="4_7ufi4"]
+[ext_resource type="Texture2D" uid="uid://dvoii33v581t0" path="res://intro/PICTURES/intro4.png" id="5_h0kys"]
+[ext_resource type="FontFile" uid="uid://vufcc5350ii6" path="res://intro/font/BoldPixels.otf" id="5_u2rf6"]
+[ext_resource type="Texture2D" uid="uid://cp780pvh14qib" path="res://intro/PICTURES/intro5.png" id="6_d0rr7"]
+[ext_resource type="Texture2D" uid="uid://g6vwrqt5qek0" path="res://intro/PICTURES/intro6.png" id="7_wby50"]
+[ext_resource type="Texture2D" uid="uid://dacpd4jjfpow2" path="res://intro/PICTURES/intro7.png" id="8_dk2oa"]
+[ext_resource type="Texture2D" uid="uid://mf86hdv14qok" path="res://intro/PICTURES/intro8.png" id="9_h0kys"]
+[ext_resource type="Texture2D" uid="uid://8lkaj7nd4ux8" path="res://intro/PICTURES/intro9.png" id="10_d0rr7"]
+[ext_resource type="AudioStream" uid="uid://bym1cq006x4ey" path="res://intro/Blz - January.mp3" id="12_d0rr7"]
+
+[sub_resource type="Animation" id="Animation_h0kys"]
+resource_name = "MENU_CUTSCENE"
+length = 15.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect10:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-0.03333333, 14.233334, 15),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RichTextLabel12:visible_ratio")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.2, 0.8666667, 1.92, 3.5, 4.253333, 5.0333333, 7.476722, 9.353389, 9.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.058, 0.058, 0.193, 0.22, 0.22, 1.0, 1.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("RichTextLabel13:visible_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(9.505, 10, 10.5, 11, 11.433333, 12.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.308, 0.308, 0.501, 0.501, 1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("RichTextLabel13:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(14.262024, 15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_wby50"]
+resource_name = "NEXT_CUTSCENE"
+length = 8.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RichTextLabel11:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.13333334, 0.8333333, 1.8666667, 2.11, 3.2666667, 3.8333333, 6.1666665),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.212, 0.27, 0.27, 0.655, 0.693, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RichTextLabel11:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(7.045372, 7.9333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("TextureRect11:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.2, 7.045, 7.925),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_y6ycx"]
+length = 94.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RichTextLabel:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8666667, 2.0333333, 2.2666667, 3.5, 3.7, 6.0333333, 6.4333334, 10.268292),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.125, 0.125, 0.24, 0.24, 0.702, 0.702, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RichTextLabel:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 11.725714, 12.924821),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("TextureRect2:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.08, 11.744821, 12.934821),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("TextureRect3:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(12.945896, 13.665896, 18.266666, 19.433332),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("RichTextLabel2:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(18.266666, 19.433332),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("RichTextLabel2:visible_ratio")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(13.7, 14.985896, 15.233334, 17),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.366, 0.366, 1.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("RichTextLabel3:visible_ratio")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(20.666666, 22.933332, 23.233334, 24.898293, 26.471046),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.673, 0.673, 1.0, 1.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("TextureRect4:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(19.43135, 20.433332, 26.464705, 27.551046),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("RichTextLabel3:modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(26.471046, 27.551046),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("TextureRect5:modulate")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(28.04157, 29.28157, 42.87372, 44.16372),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.012318022), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("RichTextLabel4:visible_ratio")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(29.4, 31.043665, 31.583664, 33.98496, 34.34496, 36.284023, 38.464024, 39.73507, 41.464657),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.346, 0.346, 0.634, 0.634, 0.801, 0.82, 0.82, 1.0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("RichTextLabel4:modulate")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(42.86372, 44.16372),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("TextureRect6:modulate")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(44.42383, 45.45383, 53.733334, 54.733334),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("RichTextLabel5:visible_ratio")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(45.63383, 48.066666, 48.43066, 50.766666, 51.255, 53),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.35, 0.35, 0.689, 0.689, 1.0]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("RichTextLabel5:modulate")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(53.7, 54.733334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("TextureRect7:modulate")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(55.19496, 56.384964, 62.637917, 63.787914),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("RichTextLabel6:visible_ratio")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(56.584965, 58.933334, 59.4697, 62.033333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.525, 0.525, 1.0]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("RichTextLabel6:modulate")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(62.637917, 62.642292, 63.787914),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("TextureRect8:modulate")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(64.15604, 65.26667, 75.26667, 75.87667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("RichTextLabel7:visible_ratio")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(65.476036, 67.23333, 67.76667, 69.41122, 71.20989, 73.5, 74.333336),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.365, 0.365, 0.805, 0.863, 0.863, 1.0]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("RichTextLabel7:modulate")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(75.26667, 75.86667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("RichTextLabel8:visible_ratio")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(77.166664, 78.62799, 79.066666, 81.1, 83.166664, 83.23333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.423, 0.423, 1.0, 1.0, 0.0]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("RichTextLabel9:visible_ratio")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(83.333336, 84.86667, 85.28611, 87.12016, 87.566666, 89.933334, 91.86667, 91.89667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.269, 0.269, 0.596, 0.596, 1.0, 1.0, 0.0]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("RichTextLabel10:visible_ratio")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(92.066666, 93.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("TextureRect9:modulate")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(75.87749, 76.96749, 94),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_u2rf6"]
+resource_name = "photofades"
+length = 50.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RichTextLabel:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1.26667, 2.26667, 2.66667, 3.83333, 6.32, 6.76846, 9.04846, 10.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.13, 0.13, 0.241, 0.702, 0.702, 1.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RichTextLabel:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(10.5, 11.6667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("TextureRect2:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.16, 10.4832, 11.6832),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_y6ycx"]
+_data = {
+&"MENU_CUTSCENE": SubResource("Animation_h0kys"),
+&"NEXT_CUTSCENE": SubResource("Animation_wby50"),
+&"RESET": SubResource("Animation_y6ycx"),
+&"photofades": SubResource("Animation_u2rf6")
+}
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_u2rf6")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -21.0
+offset_top = -17.0
+offset_right = 1310.0
+offset_bottom = 736.0
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_y6ycx")
+}
+
+[node name="TextureRect2" type="TextureRect" parent="." groups=["intro_objects"]]
+modulate = Color(1, 1, 1, 0)
+offset_left = 68.0
+offset_top = 69.0
+offset_right = 1218.0
+offset_bottom = 419.0
+texture = ExtResource("2_dpxxx")
+stretch_mode = 3
+
+[node name="TextureRect3" type="TextureRect" parent="." groups=["intro_objects"]]
+modulate = Color(1, 1, 1, 0)
+offset_left = 68.0
+offset_top = 69.0
+offset_right = 1218.0
+offset_bottom = 419.0
+texture = ExtResource("3_dk2oa")
+stretch_mode = 3
+
+[node name="TextureRect4" type="TextureRect" parent="." groups=["intro_objects"]]
+modulate = Color(1, 1, 1, 0)
+offset_left = 66.0
+offset_top = 69.0
+offset_right = 1220.0
+offset_bottom = 419.0
+texture = ExtResource("4_7ufi4")
+stretch_mode = 5
+
+[node name="TextureRect5" type="TextureRect" parent="." groups=["intro_objects"]]
+modulate = Color(1, 1, 1, 0.012318022)
+offset_left = 66.0
+offset_top = 69.0
+offset_right = 1220.0
+offset_bottom = 419.0
+texture = ExtResource("5_h0kys")
+stretch_mode = 5
+
+[node name="TextureRect6" type="TextureRect" parent="." groups=["intro_objects"]]
+modulate = Color(1, 1, 1, 0)
+offset_left = 66.0
+offset_top = 69.0
+offset_right = 1220.0
+offset_bottom = 419.0
+texture = ExtResource("6_d0rr7")
+stretch_mode = 5
+
+[node name="TextureRect7" type="TextureRect" parent="." groups=["intro_objects"]]
+modulate = Color(1, 1, 1, 0)
+offset_left = 66.0
+offset_top = 69.0
+offset_right = 1220.0
+offset_bottom = 419.0
+texture = ExtResource("7_wby50")
+stretch_mode = 5
+
+[node name="TextureRect8" type="TextureRect" parent="." groups=["intro_objects"]]
+modulate = Color(1, 1, 1, 0)
+offset_left = 66.0
+offset_top = 69.0
+offset_right = 1220.0
+offset_bottom = 419.0
+texture = ExtResource("8_dk2oa")
+stretch_mode = 5
+
+[node name="TextureRect9" type="TextureRect" parent="." groups=["intro_objects"]]
+modulate = Color(1, 1, 1, 0)
+offset_left = 66.0
+offset_top = 69.0
+offset_right = 1220.0
+offset_bottom = 419.0
+texture = ExtResource("9_h0kys")
+stretch_mode = 5
+
+[node name="TextureRect11" type="TextureRect" parent="." groups=["continue_objects"]]
+visible = false
+offset_left = 66.0
+offset_top = 69.0
+offset_right = 1220.0
+offset_bottom = 419.0
+texture = ExtResource("9_h0kys")
+stretch_mode = 5
+
+[node name="TextureRect10" type="TextureRect" parent="." groups=["menu_objects"]]
+visible = false
+modulate = Color(1, 1, 1, 0)
+offset_left = 66.0
+offset_top = 69.0
+offset_right = 1220.0
+offset_bottom = 419.0
+texture = ExtResource("10_d0rr7")
+stretch_mode = 5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." groups=["intro_objects"]]
+offset_left = 170.0
+offset_top = 432.0
+offset_right = 1154.0
+offset_bottom = 649.0
+theme_override_constants/line_separation = 2
+theme_override_constants/table_v_separation = 0
+theme_override_fonts/normal_font = ExtResource("5_u2rf6")
+theme_override_font_sizes/normal_font_size = 42
+text = "Long, long time ago, in a faraway land, was a princess who ruled over a kingdom so successful under a strict rule. Because of this, the other kingdoms were envious."
+fit_content = true
+scroll_active = false
+shortcut_keys_enabled = false
+justification_flags = 161
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="." groups=["intro_objects"]]
+offset_left = 170.0
+offset_top = 432.0
+offset_right = 1154.0
+offset_bottom = 649.0
+theme_override_constants/line_separation = 2
+theme_override_constants/table_v_separation = 0
+theme_override_fonts/normal_font = ExtResource("5_u2rf6")
+theme_override_font_sizes/normal_font_size = 42
+text = "The kingdoms declared war against her- take her down and her supposed evilness that brought her her success. "
+fit_content = true
+scroll_active = false
+shortcut_keys_enabled = false
+justification_flags = 161
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="." groups=["intro_objects"]]
+offset_left = 170.0
+offset_top = 432.0
+offset_right = 1154.0
+offset_bottom = 649.0
+theme_override_constants/line_separation = 4
+theme_override_fonts/normal_font = ExtResource("5_u2rf6")
+theme_override_font_sizes/normal_font_size = 42
+text = "For her protection, the Princess studied magic while her warriors fought for her and the kingdom. In this way, she might be able to keep her head."
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="RichTextLabel4" type="RichTextLabel" parent="." groups=["intro_objects"]]
+offset_left = 170.0
+offset_top = 432.0
+offset_right = 1154.0
+offset_bottom = 649.0
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("5_u2rf6")
+theme_override_font_sizes/normal_font_size = 42
+text = "For months, even almost half a decade, the war waged on. And as time flew by, the princess gained magic. No one knew how to stop her... until one suggestion came up."
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="RichTextLabel5" type="RichTextLabel" parent="." groups=["intro_objects"]]
+offset_left = 170.0
+offset_top = 432.0
+offset_right = 1154.0
+offset_bottom = 649.0
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("5_u2rf6")
+theme_override_font_sizes/normal_font_size = 42
+text = "At night, the enemy knights snuck in in her kingdom. The princess was captured when she was sleeping; guards down and unaware of what surrounded her."
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="RichTextLabel6" type="RichTextLabel" parent="." groups=["intro_objects"]]
+offset_left = 170.0
+offset_top = 432.0
+offset_right = 1154.0
+offset_bottom = 649.0
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("5_u2rf6")
+theme_override_font_sizes/normal_font_size = 42
+text = "Instead of killing her and risking curses, the enemies threw her in a dungeon and locked her up. The doors were casted with spells from powerful witches so she won't be able to escape."
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="RichTextLabel7" type="RichTextLabel" parent="." groups=["intro_objects"]]
+offset_left = 170.0
+offset_top = 432.0
+offset_right = 1154.0
+offset_bottom = 649.0
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("5_u2rf6")
+theme_override_font_sizes/normal_font_size = 42
+text = "It had been years since then. The kingdoms had forgotten about her. . . But not me."
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="RichTextLabel8" type="RichTextLabel" parent="." groups=["intro_objects"]]
+offset_left = 170.0
+offset_top = 432.0
+offset_right = 1154.0
+offset_bottom = 649.0
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("5_u2rf6")
+theme_override_font_sizes/normal_font_size = 42
+text = "I have stolen the keys to open the door to the dungeon she's located at. I know I've said that the dungeon doors are locked by magic, but trust me, these keys will open them."
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="RichTextLabel9" type="RichTextLabel" parent="." groups=["intro_objects"]]
+offset_left = 170.0
+offset_top = 432.0
+offset_right = 1154.0
+offset_bottom = 649.0
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("5_u2rf6")
+theme_override_font_sizes/normal_font_size = 42
+text = "So are you ready to rescue the princess, kid? I'm sure it will give you the fame you've always wanted. Wouldn't it be nice to be known as a hero by everyone in the kingdom?"
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="RichTextLabel10" type="RichTextLabel" parent="." groups=["intro_objects"]]
+offset_left = 170.0
+offset_top = 432.0
+offset_right = 1154.0
+offset_bottom = 649.0
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("5_u2rf6")
+theme_override_font_sizes/normal_font_size = 42
+text = "(The stranger is right, but should you trust them?)"
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="RichTextLabel11" type="RichTextLabel" parent="." groups=["continue_objects"]]
+modulate = Color(1, 1, 1, 0.9891574)
+offset_left = 170.0
+offset_top = 432.0
+offset_right = 1154.0
+offset_bottom = 649.0
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("5_u2rf6")
+theme_override_font_sizes/normal_font_size = 42
+text = "Good choice... May you be successful... hehehehehehehe..."
+
+[node name="RichTextLabel12" type="RichTextLabel" parent="." groups=["menu_objects"]]
+offset_left = 170.0
+offset_top = 432.0
+offset_right = 1154.0
+offset_bottom = 649.0
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("5_u2rf6")
+theme_override_font_sizes/normal_font_size = 42
+text = "Right. And you're sure... You do know that pressing play again in the menu will just make me retell the story, right?"
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="RichTextLabel13" type="RichTextLabel" parent="." groups=["menu_objects"]]
+modulate = Color(1, 1, 1, 0)
+offset_left = 170.0
+offset_top = 432.0
+offset_right = 1154.0
+offset_bottom = 649.0
+theme_override_constants/line_separation = 2
+theme_override_fonts/normal_font = ExtResource("5_u2rf6")
+theme_override_font_sizes/normal_font_size = 42
+text = "Ah, I don't care. Whatever. Goodbye, and see you later."
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 871
+follow_viewport_enabled = true
+
+[node name="MenuButton" type="Button" parent="CanvasLayer"]
+offset_left = 162.0
+offset_top = 547.0
+offset_right = 527.0
+offset_bottom = 642.0
+theme_override_fonts/font = ExtResource("5_u2rf6")
+theme_override_font_sizes/font_size = 42
+text = "Nevermind."
+
+[node name="ContinueButton" type="Button" parent="CanvasLayer"]
+offset_left = 757.94
+offset_top = 547.0
+offset_right = 1122.9396
+offset_bottom = 642.0
+theme_override_fonts/font = ExtResource("5_u2rf6")
+theme_override_font_sizes/font_size = 42
+text = "Save the Princess"
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12_d0rr7")
+parameters/looping = true
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="pressed" from="CanvasLayer/MenuButton" to="." method="_on_menu_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/ContinueButton" to="." method="_on_continue_button_pressed"]

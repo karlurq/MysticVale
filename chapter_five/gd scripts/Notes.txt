@@ -1,0 +1,20 @@
+NOTES
+
+These are credits for ChapterFIVE (or now FOUR)
+
+All assets are taken from ITCH.IO
+SFX are taken from Pixabay (https://pixabay.com/)
+BGMs are taken from YOUTUBE (With the EXACT title)
+
+I only own :
+SPRITES ::
+	Main Character (player)
+	Knight
+	Davy Jones
+	Mimic
+	Princess Boss
+	Star Sprite (checkpoint)
+
+PNGS ::
+	skels.png
+	ALL INTRO AND OUTRO PICTURE SEQUENCES

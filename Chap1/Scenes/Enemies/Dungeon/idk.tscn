@@ -1,0 +1,151 @@
+[gd_scene load_steps=32 format=3 uid="uid://cc5bag25mr504"]
+
+[ext_resource type="Texture2D" uid="uid://c7mmm42785kte" path="res://Chap1/Enemy/Dungeon/Enemy02/attack01.png" id="1_3ht21"]
+[ext_resource type="Texture2D" uid="uid://b7m0sbrhg0fhe" path="res://Chap1/Enemy/Dungeon/Enemy02/attack02.png" id="2_roil1"]
+[ext_resource type="Texture2D" uid="uid://b5o8xniuomy5k" path="res://Chap1/Enemy/Dungeon/Enemy02/attack03.png" id="3_ac6tg"]
+[ext_resource type="Texture2D" uid="uid://mxior1x6w86" path="res://Chap1/Enemy/Dungeon/Enemy02/attack04.png" id="4_sfrqx"]
+[ext_resource type="Texture2D" uid="uid://drvmfybbnowr6" path="res://Chap1/Enemy/Dungeon/Enemy02/attack05.png" id="5_wjea2"]
+[ext_resource type="Texture2D" uid="uid://lf6xufl1vqlc" path="res://Chap1/Enemy/Dungeon/Enemy02/attack06.png" id="6_yr7iv"]
+[ext_resource type="Texture2D" uid="uid://dfwl2mq0qebe2" path="res://Chap1/Enemy/Dungeon/Enemy02/attack07.png" id="7_pjhsm"]
+[ext_resource type="Texture2D" uid="uid://dmkna5i0jwa5o" path="res://Chap1/Enemy/Dungeon/Enemy02/attack08.png" id="8_0uxxj"]
+[ext_resource type="Texture2D" uid="uid://b7fcgvipxtu2v" path="res://Chap1/Enemy/Dungeon/Enemy02/hit01.png" id="9_0s0fj"]
+[ext_resource type="Texture2D" uid="uid://blt3vkeu513ac" path="res://Chap1/Enemy/Dungeon/Enemy02/hit02.png" id="10_lp0pb"]
+[ext_resource type="Texture2D" uid="uid://mjdxwob4xref" path="res://Chap1/Enemy/Dungeon/Enemy02/hit03.png" id="11_1m5cd"]
+[ext_resource type="Texture2D" uid="uid://c4sqcl8mdiuk6" path="res://Chap1/Enemy/Dungeon/Enemy02/idle01.png" id="12_tc5ja"]
+[ext_resource type="Texture2D" uid="uid://c0g7jj11h3m7w" path="res://Chap1/Enemy/Dungeon/Enemy02/idle02.png" id="13_xycof"]
+[ext_resource type="Texture2D" uid="uid://cnngvqp2fukch" path="res://Chap1/Enemy/Dungeon/Enemy02/idle03.png" id="14_mreyd"]
+[ext_resource type="Texture2D" uid="uid://dlclx7eqsqshu" path="res://Chap1/Enemy/Dungeon/Enemy02/idle04.png" id="15_8638x"]
+[ext_resource type="Texture2D" uid="uid://dac58i4w1yct5" path="res://Chap1/Enemy/Dungeon/Enemy02/idle05.png" id="16_dphlf"]
+[ext_resource type="Texture2D" uid="uid://bqmig6dqx86gk" path="res://Chap1/Enemy/Dungeon/Enemy02/idle06.png" id="17_ot3sc"]
+[ext_resource type="Texture2D" uid="uid://cu08bj2h5rghq" path="res://Chap1/Enemy/Dungeon/Enemy02/idle07.png" id="18_rrgc5"]
+[ext_resource type="Texture2D" uid="uid://binyfqhiux0xc" path="res://Chap1/Enemy/Dungeon/Enemy02/idle08.png" id="19_5aon1"]
+[ext_resource type="Texture2D" uid="uid://bnfu51liqvu2g" path="res://Chap1/Enemy/Dungeon/Enemy02/idle09.png" id="20_w4q3d"]
+[ext_resource type="Texture2D" uid="uid://cp6ovpwgoq0u3" path="res://Chap1/Enemy/Dungeon/Enemy02/idle10.png" id="21_1e87x"]
+[ext_resource type="Texture2D" uid="uid://xsavt57y17ax" path="res://Chap1/Enemy/Dungeon/Enemy02/idle11.png" id="22_fcrup"]
+[ext_resource type="Texture2D" uid="uid://pssjabxn8lv5" path="res://Chap1/Enemy/Dungeon/Enemy02/walk01.png" id="23_1x37h"]
+[ext_resource type="Texture2D" uid="uid://db8q2xbl44m36" path="res://Chap1/Enemy/Dungeon/Enemy02/walk02.png" id="24_fg1gh"]
+[ext_resource type="Texture2D" uid="uid://b8retaih10hlv" path="res://Chap1/Enemy/Dungeon/Enemy02/walk03.png" id="25_r7ua8"]
+[ext_resource type="Texture2D" uid="uid://pm0pk04sgfgk" path="res://Chap1/Enemy/Dungeon/Enemy02/walk04.png" id="26_qr2b6"]
+[ext_resource type="Texture2D" uid="uid://dwmumiqimxmot" path="res://Chap1/Enemy/Dungeon/Enemy02/walk05.png" id="27_x62o8"]
+[ext_resource type="Texture2D" uid="uid://c7pt1cbqh006l" path="res://Chap1/Enemy/Dungeon/Enemy02/walk06.png" id="28_2eaer"]
+[ext_resource type="Texture2D" uid="uid://c3m41rbtgehxh" path="res://Chap1/Enemy/Dungeon/Enemy02/walk07.png" id="29_a8ws8"]
+[ext_resource type="Texture2D" uid="uid://bidiqungkr32s" path="res://Chap1/Enemy/Dungeon/Enemy02/walk08.png" id="30_788ja"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8mrln"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_3ht21")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_roil1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ac6tg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_sfrqx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_wjea2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_yr7iv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_pjhsm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_0uxxj")
+}],
+"loop": true,
+"name": &"Attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_0s0fj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_lp0pb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_1m5cd")
+}],
+"loop": true,
+"name": &"hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_tc5ja")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_xycof")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_mreyd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_8638x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_dphlf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_ot3sc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_rrgc5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_5aon1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_w4q3d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_1e87x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_fcrup")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("23_1x37h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_fg1gh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_r7ua8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_qr2b6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_x62o8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_2eaer")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_a8ws8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_788ja")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_8mrln")
+animation = &"walk"

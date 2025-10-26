@@ -1,0 +1,165 @@
+extends CharacterBody2D
+
+@export var move_speed := 150
+@export var patrol_distance := 400
+@export var damage := 30
+@export var max_health := 100
+@export var attack_cooldown := 1.0
+@export var jump_force := -400.0
+@export var jump_chance := 0.005
+
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var damage_zone: Area2D = $DamageZone
+@onready var death_sfx = $DeathSFX
+@onready var attack_sfx = $AttackSFX
+@onready var hurt_sfx = $HurtSFX
+
+const GRAVITY := 500.0
+
+var current_health := max_health
+var start_position: Vector2
+var direction := 1
+var is_dead := false
+var is_attacking := false
+var is_hurt := false
+var can_attack := true
+
+var player: CharacterBody2D = null
+var left_bound: float
+var right_bound: float
+
+func _ready():
+	start_position = global_position
+	left_bound = start_position.x - patrol_distance
+	right_bound = start_position.x + patrol_distance
+
+	if damage_zone:
+		damage_zone.monitoring = false
+	else:
+		push_error("DamageZone not found in the scene tree!")
+
+	play_animation("idle")
+
+func _physics_process(delta: float) -> void:
+	if is_dead:
+		velocity = Vector2.ZERO
+		return
+
+	velocity.y += GRAVITY * delta
+
+	if not player:
+		var players = get_tree().get_nodes_in_group("character")
+		if players.size() > 0:
+			player = players[0]
+
+	if not player or is_hurt:
+		move_and_slide()
+		return
+
+	var player_in_front = _is_player_in_front()
+
+	if not is_attacking:
+		if player_in_front and can_attack:
+			attack_player()
+		else:
+			patrol(delta)
+	
+	var on_floor = is_on_floor()
+	
+	if on_floor and randf() < jump_chance:
+		velocity.y = jump_force
+
+	move_and_slide()
+	update_animation()
+
+# === Patrol Behavior ===
+func patrol(delta: float) -> void:
+	if direction == 1 and global_position.x >= right_bound:
+		direction = -1
+	elif direction == -1 and global_position.x <= left_bound:
+		direction = 1
+
+	sprite.flip_h = direction > 0
+
+	# Flip DamageZone to match facing direction
+	if damage_zone:
+		damage_zone.position.x = abs(damage_zone.position.x) * (1 if not sprite.flip_h else -1)
+
+	velocity.x = direction * move_speed
+
+# === Facing Check ===
+func _is_player_in_front() -> bool:
+	if not player:
+		return false
+	var facing_dir = -1 if not sprite.flip_h else 1
+	var dir_to_player = sign(player.global_position.x - global_position.x)
+	return facing_dir == dir_to_player
+
+# === Attack Logic ===
+func attack_player() -> void:
+	is_attacking = true
+	can_attack = false
+	velocity = Vector2.ZERO
+	damage_zone.monitoring = true
+	play_animation("attack")
+
+	if attack_sfx:
+		await get_tree().create_timer(0.6).timeout
+		attack_sfx.play()
+
+	await sprite.animation_finished
+
+	if not is_dead and player:
+		var bodies = damage_zone.get_overlapping_bodies()
+		for b in bodies:
+			if b.is_in_group("character") and b.has_method("take_damage"):
+				b.take_damage(damage)
+
+	damage_zone.monitoring = false
+	is_attacking = false
+
+	await get_tree().create_timer(attack_cooldown).timeout
+	can_attack = true
+
+# === Damage & Death ===
+func take_damage(amount: int) -> void:
+	if is_dead or is_hurt:
+		return
+
+	current_health -= amount
+	is_hurt = true
+	hurt_sfx.play()
+
+	if sprite.sprite_frames.has_animation("hurt"):
+		sprite.play("hurt")
+
+	await sprite.animation_finished
+	is_hurt = false
+
+	if current_health <= 0:
+		die()
+
+func die() -> void:
+	is_dead = true
+
+	if death_sfx:
+		death_sfx.play()
+
+	play_animation("death")
+	await sprite.animation_finished
+	queue_free()
+
+# === Animation Helper ===
+func update_animation() -> void:
+	if is_dead or is_attacking or is_hurt:
+		return
+	if abs(velocity.x) > 10:
+		play_animation("walk")
+	else:
+		play_animation("idle")
+
+func play_animation(anim_name: String) -> void:
+	if not sprite or not sprite.sprite_frames:
+		return
+	if sprite.sprite_frames.has_animation(anim_name) and sprite.animation != anim_name:
+		sprite.play(anim_name)

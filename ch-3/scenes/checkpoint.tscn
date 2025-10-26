@@ -1,0 +1,93 @@
+[gd_scene load_steps=11 format=3 uid="uid://bb1xwaqce8p17"]
+
+[ext_resource type="Texture2D" uid="uid://bx2yh8qrgpw2g" path="res://ch-3/assets/props/save.png" id="1_luqgl"]
+[ext_resource type="Script" uid="uid://i0pki7hfsfb4" path="res://ch-3/scenes/checkpoint.gd" id="1_r6hke"]
+[ext_resource type="FontFile" uid="uid://d4gj42atk82jc" path="res://ch-3/BoldPixels.otf" id="3_tnhlw"]
+[ext_resource type="AudioStream" uid="uid://byiqcjj155viq" path="res://ch-3/sfx/074004_131659__bertrof__game-sound-intro-to-game_amp_80921__justinbw__buttonchime02up_4mp3-90502 (mp3cut.net).mp3" id="4_s20m7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r6hke"]
+atlas = ExtResource("1_luqgl")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tnhlw"]
+atlas = ExtResource("1_luqgl")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s20m7"]
+atlas = ExtResource("1_luqgl")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q25r3"]
+atlas = ExtResource("1_luqgl")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4eun3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r6hke")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tnhlw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s20m7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q25r3")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7dqgm"]
+size = Vector2(70, 90)
+
+[node name="checkpoint" type="Area2D"]
+collision_layer = 9
+collision_mask = 137
+script = ExtResource("1_r6hke")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -1.0000005)
+scale = Vector2(1.875, 1.875)
+sprite_frames = SubResource("SpriteFrames_4eun3")
+autoplay = "default"
+frame_progress = 0.64523864
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_7dqgm")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -66.0
+offset_top = -95.0
+offset_right = 59.0
+offset_bottom = -72.0
+theme_override_fonts/font = ExtResource("3_tnhlw")
+text = "Press [E] to save."
+metadata/_edit_use_anchors_ = true
+
+[node name="CheckpointSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_s20m7")
+
+[node name="SaveMessageCanvas" type="CanvasLayer" parent="."]
+layer = 100
+
+[node name="SaveMessageLabel" type="Label" parent="SaveMessageCanvas"]
+offset_left = 338.0
+offset_top = 160.0
+offset_right = 938.0
+offset_bottom = 220.0
+theme_override_colors/font_color = Color(0.9999997, 0.95099205, 0.5969445, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("3_tnhlw")
+theme_override_font_sizes/font_size = 48
+text = "Progress Saved!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

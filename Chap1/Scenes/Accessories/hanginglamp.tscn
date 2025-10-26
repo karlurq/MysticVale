@@ -1,0 +1,55 @@
+[gd_scene load_steps=7 format=3 uid="uid://c2jfhalw5nr5"]
+
+[ext_resource type="Texture2D" uid="uid://cltis564dyn4f" path="res://Chap1/Map/Animate_Acc/all.png" id="1_3riju"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gvld5"]
+atlas = ExtResource("1_3riju")
+region = Rect2(140, 0, 35, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_acpcr"]
+atlas = ExtResource("1_3riju")
+region = Rect2(175, 0, 35, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_noeg3"]
+atlas = ExtResource("1_3riju")
+region = Rect2(210, 0, 35, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tuaai"]
+atlas = ExtResource("1_3riju")
+region = Rect2(245, 0, 35, 68)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sjf1t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gvld5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_acpcr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_noeg3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tuaai")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gvld5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_acpcr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gvld5")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_sjf1t")
+autoplay = "default"
+frame_progress = 0.31754416

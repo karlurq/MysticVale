@@ -1,0 +1,69 @@
+[gd_scene load_steps=9 format=3 uid="uid://npc4wgtm763w"]
+
+[ext_resource type="Texture2D" uid="uid://mof7fpj07ori" path="res://Chap1/Map/Animate_Acc/spr_Torch_strip.png" id="1_gy0yw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t5jao"]
+atlas = ExtResource("1_gy0yw")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b7ria"]
+atlas = ExtResource("1_gy0yw")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jap3f"]
+atlas = ExtResource("1_gy0yw")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fd843"]
+atlas = ExtResource("1_gy0yw")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7lc1w"]
+atlas = ExtResource("1_gy0yw")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nqd1q"]
+atlas = ExtResource("1_gy0yw")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_efr4g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t5jao")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b7ria")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jap3f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fd843")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7lc1w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nqd1q")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_efr4g")
+autoplay = "default"
+frame_progress = 0.7936366
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+scale = Vector2(2, 2)
+color = Color(0.70146626, 0.21524027, 0.24808279, 1)
+energy = 16.0
+blend_mode = 2
+shadow_enabled = true
+texture_scale = 50.0
+height = 997.0

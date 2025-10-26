@@ -1,0 +1,6 @@
+NOTE
+PLEASE go to Project -> Project Settings -> Globals -> Autoload
+Click Add and ADD the SceneLoader.gd NOT loadingscreen!!!!
+Add SceneLoader.gd as singleton and name it SceneLoader
+
+!!! Modify to work !!!

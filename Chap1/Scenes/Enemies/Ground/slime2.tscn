@@ -1,0 +1,160 @@
+[gd_scene load_steps=28 format=3 uid="uid://b4t6r1bhrqm7r"]
+
+[ext_resource type="Script" uid="uid://bwkx7lo6cvvsx" path="res://Chap1/Scenes/Enemies/Ground/slime.gd" id="1_574lu"]
+[ext_resource type="Texture2D" uid="uid://bvxk87daopyls" path="res://Chap1/Enemy/Ground/sl2/Individual Sprites/slime-attack-0.png" id="1_gqdvh"]
+[ext_resource type="Texture2D" uid="uid://g35j3ekawml2" path="res://Chap1/Enemy/Ground/sl2/Individual Sprites/slime-attack-1.png" id="2_574lu"]
+[ext_resource type="Texture2D" uid="uid://b1pumrmse37l2" path="res://Chap1/Enemy/Ground/sl2/Individual Sprites/slime-attack-2.png" id="3_00lj0"]
+[ext_resource type="Texture2D" uid="uid://ckgkckohwd8kx" path="res://Chap1/Enemy/Ground/sl2/Individual Sprites/slime-attack-3.png" id="4_rlynr"]
+[ext_resource type="Texture2D" uid="uid://tufoh38m14fs" path="res://Chap1/Enemy/Ground/sl2/Individual Sprites/slime-attack-4.png" id="5_xch1g"]
+[ext_resource type="Texture2D" uid="uid://ddd8q8iqrn47l" path="res://Chap1/Enemy/Ground/sl2/Individual Sprites/slime-die-0.png" id="6_ook15"]
+[ext_resource type="Texture2D" uid="uid://0n8aljaun6ma" path="res://Chap1/Enemy/Ground/sl2/Individual Sprites/slime-die-1.png" id="7_vttxa"]
+[ext_resource type="Texture2D" uid="uid://bxsfyfnyr4xya" path="res://Chap1/Enemy/Ground/sl2/Individual Sprites/slime-die-2.png" id="8_bbyit"]
+[ext_resource type="Texture2D" uid="uid://do6nalh6nua47" path="res://Chap1/Enemy/Ground/sl2/Individual Sprites/slime-die-3.png" id="9_ngnmn"]
+[ext_resource type="Texture2D" uid="uid://bgkaxc4g2mv6r" path="res://Chap1/Enemy/Ground/sl2/Individual Sprites/slime-hurt-0.png" id="10_qwym4"]
+[ext_resource type="Texture2D" uid="uid://djl5aiasydhod" path="res://Chap1/Enemy/Ground/sl2/Individual Sprites/slime-hurt-1.png" id="11_d1oi2"]
+[ext_resource type="Texture2D" uid="uid://u4dwu8wsx7kc" path="res://Chap1/Enemy/Ground/sl2/Individual Sprites/slime-hurt-2.png" id="12_lq7lc"]
+[ext_resource type="Texture2D" uid="uid://bfv10t1b00pog" path="res://Chap1/Enemy/Ground/sl2/Individual Sprites/slime-hurt-3.png" id="13_t8wpb"]
+[ext_resource type="Texture2D" uid="uid://6nyko7rsld6l" path="res://Chap1/Enemy/Ground/sl2/Individual Sprites/slime-idle-0.png" id="14_mvw8l"]
+[ext_resource type="Texture2D" uid="uid://cet0xsq5agdif" path="res://Chap1/Enemy/Ground/sl2/Individual Sprites/slime-idle-1.png" id="15_00cy0"]
+[ext_resource type="Texture2D" uid="uid://diekttsqqrkw0" path="res://Chap1/Enemy/Ground/sl2/Individual Sprites/slime-idle-2.png" id="16_uionu"]
+[ext_resource type="Texture2D" uid="uid://x2riy5rahoxv" path="res://Chap1/Enemy/Ground/sl2/Individual Sprites/slime-idle-3.png" id="17_nac2j"]
+[ext_resource type="Texture2D" uid="uid://cbltqe8goqc13" path="res://Chap1/Enemy/Ground/sl2/Individual Sprites/slime-move-0.png" id="18_u0j2o"]
+[ext_resource type="Texture2D" uid="uid://dki0622d84e88" path="res://Chap1/Enemy/Ground/sl2/Individual Sprites/slime-move-1.png" id="19_p8u08"]
+[ext_resource type="Texture2D" uid="uid://ctdiuur7kly8n" path="res://Chap1/Enemy/Ground/sl2/Individual Sprites/slime-move-2.png" id="20_kc1u7"]
+[ext_resource type="Texture2D" uid="uid://doqfjnvxgd40r" path="res://Chap1/Enemy/Ground/sl2/Individual Sprites/slime-move-3.png" id="21_jobht"]
+[ext_resource type="PackedScene" uid="uid://b6hn5n7y8kl0m" path="res://EnemyHealthBar.tscn" id="23_00lj0"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_66ttm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_gqdvh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_574lu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_00lj0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_rlynr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_xch1g")
+}],
+"loop": true,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_ook15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_vttxa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_bbyit")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ngnmn")
+}],
+"loop": true,
+"name": &"die",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_qwym4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_d1oi2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_lq7lc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_t8wpb")
+}],
+"loop": true,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_mvw8l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_00cy0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_uionu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_nac2j")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_u0j2o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_p8u08")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_kc1u7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_jobht")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_574lu"]
+size = Vector2(23, 11)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_574lu"]
+radius = 101.31634
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_00lj0"]
+size = Vector2(23, 11)
+
+[node name="CharacterBody2D" type="CharacterBody2D" groups=["Enemies"]]
+collision_layer = 64
+collision_mask = 3
+script = ExtResource("1_574lu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_66ttm")
+animation = &"attack"
+autoplay = "walk"
+frame_progress = 0.18627894
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1.5, 5.5)
+shape = SubResource("RectangleShape2D_574lu")
+
+[node name="DetectionArea" type="Area2D" parent="."]
+collision_layer = 64
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("CircleShape2D_574lu")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 64
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(-1.5, 5.5)
+shape = SubResource("RectangleShape2D_00lj0")
+
+[node name="EnemyHealthBar" parent="." instance=ExtResource("23_00lj0")]
+offset_top = -20.0
+offset_bottom = -13.0
+
+[node name="Hitsfx" type="AudioStreamPlayer2D" parent="."]

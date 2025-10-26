@@ -1,0 +1,46 @@
+[gd_scene load_steps=4 format=3 uid="uid://blap3x7m5n2q8"]
+
+[ext_resource type="Script" path="res://Portal.gd" id="1_animated_portal"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_animated"]
+radius = 60.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_portal"]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"activate",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="Portal" type="Area2D"]
+script = ExtResource("1_animated_portal")
+target_scene = ""
+is_active = true
+debug = true
+player_group = "player"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_animated")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_portal")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Label" type="Label" parent="."]
+offset_left = -70.0
+offset_top = -90.0
+offset_right = 70.0
+offset_bottom = -67.0
+theme_override_colors/font_color = Color(0.3, 0.8, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "Press [E] to enter"
+horizontal_alignment = 1
+vertical_alignment = 1
+

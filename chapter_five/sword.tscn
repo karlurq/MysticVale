@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://dq7kphv73f372"]
+
+[ext_resource type="Texture2D" uid="uid://d2woypjws4ypi" path="res://weapons/firesword.png" id="1_74bdg"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.655, 0.655)
+texture = ExtResource("1_74bdg")

@@ -1,0 +1,67 @@
+[gd_scene load_steps=11 format=3 uid="uid://0lxih4ik0oid"]
+
+[ext_resource type="Texture2D" uid="uid://dyqemfskukbsc" path="res://chapter_five/ENEMIES/spider spritesheets/MonedaD.png" id="1_0ccea"]
+[ext_resource type="Script" uid="uid://bxl8x1fnv2xbv" path="res://coin.gd" id="1_coin_script"]
+[ext_resource type="AudioStream" uid="uid://dvtmp6rna78b7" path="res://MainMenu/coin-recieved.mp3" id="3_2s86p"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_j2vum"]
+radius = 12.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2s86p"]
+atlas = ExtResource("1_0ccea")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c32y7"]
+atlas = ExtResource("1_0ccea")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mx6ii"]
+atlas = ExtResource("1_0ccea")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_awnw6"]
+atlas = ExtResource("1_0ccea")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wat1k"]
+atlas = ExtResource("1_0ccea")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nrnwo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2s86p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c32y7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mx6ii")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_awnw6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wat1k")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[node name="Coin" type="Area2D" groups=["coins"]]
+collision_layer = 8
+script = ExtResource("1_coin_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_j2vum")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_nrnwo")
+autoplay = "default"
+
+[node name="CollectSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_2s86p")
+volume_db = -15.0
