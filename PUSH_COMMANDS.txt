@@ -1,0 +1,30 @@
+# Commands to Push to GitHub
+
+# After creating your Personal Access Token, run this command:
+
+git push -u origin main
+
+# When prompted for:
+# Username: karlurq
+# Password: [PASTE YOUR PERSONAL ACCESS TOKEN HERE]
+
+# IMPORTANT: Use the token as your password, NOT your GitHub password!
+
+# ============================================
+# Alternative: Push with Token in URL (One Command)
+# ============================================
+# Replace YOUR_TOKEN with your actual token:
+
+git push https://YOUR_TOKEN@github.com/karlurq/MysticVale.git main
+
+# ============================================
+# To Store Credentials (So You Don't Have to Enter Again)
+# ============================================
+
+git config credential.helper store
+
+# Then push again:
+git push -u origin main
+
+# This will save your credentials for future use.
+
