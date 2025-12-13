@@ -115,6 +115,9 @@ func _fade_then_enable() -> void:
 
 func _spawn_move_then_enable() -> void:
 	if player == null or not is_instance_valid(player) or not spawn_move_enabled or spawn_move_time <= 0.0 or spawn_move_distance == 0.0:
+		# No spawn move tween; set initial checkpoint directly at end position
+		if player and player.has_method("set_checkpoint"):
+			player.set_checkpoint(_end_pos)
 		_enable_player_control()
 		return
 	var dir: float = 1.0
@@ -130,6 +133,9 @@ func _spawn_move_then_enable() -> void:
 	t.set_ease(Tween.EASE_OUT)
 	t.tween_property(player, "global_position", target, spawn_move_time)
 	t.finished.connect(func():
+		# After the spawn move, set the initial checkpoint at the final spawn position
+		if player and player.has_method("set_checkpoint"):
+			player.set_checkpoint(_end_pos)
 		if sprite and sprite.sprite_frames and sprite.sprite_frames.has_animation("idle"):
 			sprite.play("idle")
 		_enable_player_control()

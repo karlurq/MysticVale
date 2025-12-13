@@ -70,7 +70,7 @@ func _ready() -> void:
 	
 	
 	collision_layer = 64
-	collision_mask = 1 + 2
+	collision_mask = 1
 	
 	var player_mask := _layer_mask_from_index(player_layer_index)
 
@@ -83,7 +83,7 @@ func _ready() -> void:
 		detection.monitoring = true
 		detection.monitorable = true
 		detection.collision_layer = 64
-		detection.collision_mask = 1 + 2
+		detection.collision_mask = 1 + 2 + 4
 		detection.body_entered.connect(_on_detection_body_entered)
 		detection.body_exited.connect(_on_detection_body_exited)
 	if hitbox:
@@ -92,7 +92,7 @@ func _ready() -> void:
 		hitbox.monitoring = true
 		hitbox.monitorable = true
 		hitbox.collision_layer = 64
-		hitbox.collision_mask = 1 + 2  
+		hitbox.collision_mask = 1 + 2 + 4  
 		hitbox.body_entered.connect(_on_hitbox_body_entered)
 		hitbox.body_exited.connect(_on_hitbox_body_exited)
 		hitbox.area_entered.connect(_on_hitbox_area_entered)  

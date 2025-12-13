@@ -43,10 +43,10 @@ func _ready():
 	start_position = global_position
 	health = max_health
 	current_health = max_health  
-	
-	
+		
+		
 	collision_layer = 64
-	collision_mask = 1 + 2
+	collision_mask = 1
 
 	if sprite:
 		sprite.play("idle")
@@ -56,7 +56,7 @@ func _ready():
 		detection_area.monitoring = true
 		detection_area.monitorable = true
 		detection_area.collision_layer = 64
-		detection_area.collision_mask = 1 + 2
+		detection_area.collision_mask = 1 + 2 + 4
 		if not detection_area.body_entered.is_connected(_on_detection_area_body_entered):
 			detection_area.body_entered.connect(_on_detection_area_body_entered)
 		if not detection_area.body_exited.is_connected(_on_detection_area_body_exited):
@@ -66,7 +66,7 @@ func _ready():
 		hitbox_area.monitoring = true
 		hitbox_area.monitorable = true
 		hitbox_area.collision_layer = 64
-		hitbox_area.collision_mask = 1 + 2
+		hitbox_area.collision_mask = 1 + 2 + 4
 		if not hitbox_area.body_entered.is_connected(_on_hitbox_body_entered):
 			hitbox_area.body_entered.connect(_on_hitbox_body_entered)
 		if not hitbox_area.area_entered.is_connected(_on_hitbox_area_entered):

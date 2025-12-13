@@ -1,0 +1,110 @@
+[gd_scene load_steps=9 format=3 uid="uid://dhcmoflmabrht"]
+
+[ext_resource type="Script" uid="uid://qg3w6sgpak02" path="res://MobileControls.gd" id="1_6apxx"]
+[ext_resource type="Texture2D" uid="uid://3txwa5p2hcjl" path="res://controls/blue-!arrowleft.png" id="2_ei8qd"]
+[ext_resource type="Texture2D" uid="uid://d2bedvdqfgspk" path="res://controls/blue-!arrowright.png" id="3_53kb1"]
+[ext_resource type="Texture2D" uid="uid://d4lqg3tb0ll2j" path="res://controls/green-!blank.png" id="4_ewu1d"]
+[ext_resource type="Texture2D" uid="uid://b5olt83o73ls" path="res://controls/red-!blank.png" id="5_y4bty"]
+[ext_resource type="Texture2D" uid="uid://b5ineglglgh0x" path="res://controls/blue-!blank.png" id="6_x45xn"]
+[ext_resource type="Texture2D" uid="uid://sre273uciseq" path="res://MainMenu/GUI/new_atlas_texture.tres" id="7_ewu1d"]
+[ext_resource type="FontFile" uid="uid://ivack1q7ea01" path="res://MainMenu/Font/04B_03__.TTF" id="8_y4bty"]
+
+[node name="CanvasLayer" type="CanvasLayer" groups=["mobile_controls"]]
+script = ExtResource("1_6apxx")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LeftButton" type="TouchScreenButton" parent="Root"]
+position = Vector2(24, 528)
+scale = Vector2(4.6486526, 4.6486526)
+texture_normal = ExtResource("2_ei8qd")
+action = "ui_left"
+
+[node name="RightButton" type="TouchScreenButton" parent="Root"]
+position = Vector2(191.99998, 528.00006)
+scale = Vector2(4.648654, 4.648654)
+texture_normal = ExtResource("3_53kb1")
+action = "ui_right"
+
+[node name="JumpButton" type="TouchScreenButton" parent="Root"]
+position = Vector2(1104, 512)
+scale = Vector2(4.7499986, 4.7499986)
+texture_normal = ExtResource("4_ewu1d")
+action = "ui_accept"
+
+[node name="Label3" type="Label" parent="Root/JumpButton"]
+offset_left = 9.684225
+offset_top = 12.84211
+offset_right = 51.684227
+offset_bottom = 35.84211
+scale = Vector2(0.3126938, 0.3126938)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.07450981, 0.52156866, 0.28627452, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("8_y4bty")
+theme_override_font_sizes/font_size = 16
+text = "Jump"
+
+[node name="AttackButton" type="TouchScreenButton" parent="Root"]
+position = Vector2(968, 480)
+scale = Vector2(4.499999, 4.499999)
+texture_normal = ExtResource("5_y4bty")
+action = "ui_attack"
+
+[node name="Label2" type="Label" parent="Root/AttackButton"]
+offset_left = 7.555562
+offset_top = 13.111113
+offset_right = 61.55556
+offset_bottom = 36.111115
+scale = Vector2(0.3126938, 0.3126938)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.52156866, 0.105882354, 0.07450981, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("8_y4bty")
+theme_override_font_sizes/font_size = 16
+text = "Attack"
+
+[node name="DashButton" type="TouchScreenButton" parent="Root"]
+position = Vector2(1104, 360)
+scale = Vector2(4.5, 4.5)
+texture_normal = ExtResource("6_x45xn")
+action = "dash"
+
+[node name="Label" type="Label" parent="Root/DashButton"]
+offset_left = 10.444443
+offset_top = 13.333332
+offset_right = 50.444443
+offset_bottom = 36.333332
+scale = Vector2(0.3126938, 0.3126938)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.09803922, 0.023529412, 0.34117648, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("8_y4bty")
+theme_override_font_sizes/font_size = 16
+text = "Dash"
+
+[node name="InteractButton" type="TouchScreenButton" parent="Root"]
+position = Vector2(1071, 255.00003)
+scale = Vector2(6.2173915, 3.0714245)
+texture_normal = ExtResource("7_ewu1d")
+action = "interact"
+
+[node name="Label" type="Label" parent="Root/InteractButton"]
+offset_left = 5.471773
+offset_top = 4.2777796
+offset_right = 75.47177
+offset_bottom = 20.277779
+scale = Vector2(0.19886605, 0.43976516)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.008695354, 0.0066483766, 0.017655382, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("8_y4bty")
+theme_override_font_sizes/font_size = 16
+text = "Interact"
+metadata/_edit_use_anchors_ = true

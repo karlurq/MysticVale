@@ -1,4 +1,4 @@
-[gd_scene load_steps=48 format=4 uid="uid://dvspu058bo33x"]
+[gd_scene load_steps=49 format=4 uid="uid://dvspu058bo33x"]
 
 [ext_resource type="Texture2D" uid="uid://ddwqcmkhoudwr" path="res://chapter_five/SVG sets/TrapmoorTileset_v03.svg" id="1_wrylr"]
 [ext_resource type="Texture2D" uid="uid://k0kfgussprn8" path="res://chapter_five/SVG sets/mainlevbuild.png" id="2_xlaou"]
@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://3deoivax7wo7" path="res://hud.tscn" id="20_l6jw7"]
 [ext_resource type="Script" uid="uid://bnraglfxs435f" path="res://chapter_five/ANOTHERWORLD/bossbgm.gd" id="21_ebcqj"]
 [ext_resource type="PackedScene" uid="uid://c3axggpjfwnv5" path="res://pause_menu.tscn" id="21_l6jw7"]
+[ext_resource type="PackedScene" uid="uid://dhcmoflmabrht" path="res://MobileControls.tscn" id="22_k3s02"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_krdax"]
 texture = ExtResource("1_wrylr")
@@ -6354,8 +6355,7 @@ position = Vector2(809, 448)
 position = Vector2(111, 429)
 
 [node name="Boss" parent="." groups=["enemy"] instance=ExtResource("14_pyggq")]
-position = Vector2(1000, 500)
-collision_mask = 19
+position = Vector2(715, 574)
 max_y_boundary = 700.0
 
 [node name="decor2" type="TileMapLayer" parent="."]
@@ -6403,5 +6403,7 @@ scale = Vector2(2, 2)
 transform = Transform2D(2, 0, 0, 2, 0, 0)
 
 [node name="PauseMenu" parent="." instance=ExtResource("21_l6jw7")]
+
+[node name="CanvasLayer2" parent="." instance=ExtResource("22_k3s02")]
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

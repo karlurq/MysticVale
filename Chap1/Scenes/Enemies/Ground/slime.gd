@@ -45,7 +45,7 @@ func _ready():
 	
 	
 	collision_layer = 64
-	collision_mask = 1 + 2
+	collision_mask = 1
 
 	if sprite:
 		sprite.visible = true
@@ -75,7 +75,7 @@ func _ready():
 		hitbox_area.monitoring = true
 		hitbox_area.monitorable = true
 		hitbox_area.collision_layer = 64
-		hitbox_area.collision_mask = 1 + 2
+		hitbox_area.collision_mask = 1 + 2 + 4
 		
 		hitbox_area.position.x = 0
 		print("[Slime] Hitbox centered at position:", hitbox_area.position)

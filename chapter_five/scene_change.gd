@@ -19,6 +19,16 @@ func _on_body_exited(body: Node) -> void:
 
 func _physics_process(delta: float) -> void:
 	if entered and Input.is_action_just_pressed("interact"):
+		# When using this portal from the final dungeon princess area, consider the
+		# game finished and unlock Chapters in the main menu.
+		if Engine.has_singleton("GameState"):
+			var gs = GameState
+			gs.add_item("game_completed", 1)
+		else:
+			var gs_node = get_tree().get_root().get_node_or_null("GameState")
+			if gs_node and gs_node.has_method("add_item"):
+				gs_node.add_item("game_completed", 1)
+		
 		if change_scene:
 			get_tree().change_scene_to_packed(change_scene)
 		elif scene_path != "" and ResourceLoader.exists(scene_path):

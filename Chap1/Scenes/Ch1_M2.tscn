@@ -1,4 +1,4 @@
-[gd_scene load_steps=64 format=3 uid="uid://cknbxmck6di3m"]
+[gd_scene load_steps=65 format=3 uid="uid://cknbxmck6di3m"]
 
 [ext_resource type="Texture2D" uid="uid://cmc5ktr2wc0me" path="res://Chap1/Map/BG/ch1m2/1.png" id="1_0v3bg"]
 [ext_resource type="Script" uid="uid://c1234568aa0m2" path="res://Chap1/Scenes/Ch1_M2.gd" id="1_ch1m2_script"]
@@ -42,6 +42,7 @@
 [ext_resource type="PackedScene" uid="uid://c3axggpjfwnv5" path="res://pause_menu.tscn" id="38_tsmdk"]
 [ext_resource type="PackedScene" uid="uid://0lxih4ik0oid" path="res://MainMenu/chapter_menu/BUTTONS/coin.tscn" id="39_jc57u"]
 [ext_resource type="PackedScene" uid="uid://c1234568aa0wt" path="res://WorldTitle.tscn" id="42_66l3j"]
+[ext_resource type="PackedScene" uid="uid://dhcmoflmabrht" path="res://MobileControls.tscn" id="43_ip68l"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_23kq5"]
 texture = ExtResource("9_tsmdk")
@@ -13841,17 +13842,8 @@ position = Vector2(-4122.2466, -1017.1328)
 [node name="slime42" parent="Enemy" instance=ExtResource("28_fisto")]
 position = Vector2(-1866.0476, -552.229)
 
-[node name="bat" parent="Enemy" instance=ExtResource("29_5yo0a")]
-position = Vector2(-24311.225, 4154.949)
-
 [node name="bat2" parent="Enemy" instance=ExtResource("29_5yo0a")]
 position = Vector2(-24535.225, 4154.561)
-
-[node name="bat3" parent="Enemy" instance=ExtResource("29_5yo0a")]
-position = Vector2(-23802.451, 4285.8296)
-
-[node name="bat4" parent="Enemy" instance=ExtResource("29_5yo0a")]
-position = Vector2(-24063.78, 3320.3755)
 
 [node name="bat5" parent="Enemy" instance=ExtResource("29_5yo0a")]
 position = Vector2(-24358.568, 3197.8652)
@@ -13862,11 +13854,8 @@ position = Vector2(-23624.707, 3278.1353)
 [node name="bat7" parent="Enemy" instance=ExtResource("29_5yo0a")]
 position = Vector2(-22728.178, 2974.6855)
 
-[node name="bat8" parent="Enemy" instance=ExtResource("29_5yo0a")]
-position = Vector2(-22472.205, 2989.1284)
-
 [node name="bat9" parent="Enemy" instance=ExtResource("29_5yo0a")]
-position = Vector2(-20947.922, 2826.7651)
+position = Vector2(-20972.754, 2729.722)
 
 [node name="bat10" parent="Enemy" instance=ExtResource("29_5yo0a")]
 position = Vector2(-21481.54, 2604.8418)
@@ -13874,26 +13863,14 @@ position = Vector2(-21481.54, 2604.8418)
 [node name="bat11" parent="Enemy" instance=ExtResource("29_5yo0a")]
 position = Vector2(-20294.207, 2412.8955)
 
-[node name="bat12" parent="Enemy" instance=ExtResource("29_5yo0a")]
-position = Vector2(-20602.676, 2108.3613)
-
 [node name="bat13" parent="Enemy" instance=ExtResource("29_5yo0a")]
 position = Vector2(-20918.424, 1960.8148)
 
 [node name="bat14" parent="Enemy" instance=ExtResource("29_5yo0a")]
 position = Vector2(-21319.434, 1966.1212)
 
-[node name="bat15" parent="Enemy" instance=ExtResource("29_5yo0a")]
-position = Vector2(-19549.582, 319.18054)
-
-[node name="bat16" parent="Enemy" instance=ExtResource("29_5yo0a")]
-position = Vector2(-19269.572, 313.66492)
-
 [node name="bat17" parent="Enemy" instance=ExtResource("29_5yo0a")]
 position = Vector2(-19019.574, 315.09738)
-
-[node name="bat18" parent="Enemy" instance=ExtResource("29_5yo0a")]
-position = Vector2(-18756.572, 314.55237)
 
 [node name="bat19" parent="Enemy" instance=ExtResource("29_5yo0a")]
 position = Vector2(-18629.574, -262.22882)
@@ -13968,7 +13945,7 @@ position = Vector2(-25941.086, 4652.1304)
 position = Vector2(-19471.887, 496.3152)
 
 [node name="checkpoint4" parent="." instance=ExtResource("36_pqmw8")]
-position = Vector2(-24528.791, 3903.572)
+position = Vector2(-24298.586, 3785.97)
 
 [node name="checkpoint5" parent="." instance=ExtResource("36_pqmw8")]
 position = Vector2(-21369.336, 3065.0366)
@@ -14002,538 +13979,156 @@ transform = Transform2D(2, 0, 0, 2, 0, 0)
 [node name="coins" type="Node2D" parent="."]
 
 [node name="Coin" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-24629.854, 4518.3975)
+position = Vector2(-24163.691, 3846.2036)
 
 [node name="Coin2" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-24632.438, 4278.3936)
+position = Vector2(-24118.688, 3845.2813)
 
 [node name="Coin3" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-24739.17, 4122.208)
+position = Vector2(-24065.686, 3844.373)
 
 [node name="Coin4" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-24623.947, 3994.4077)
+position = Vector2(-23763.469, 4296.8965)
 
 [node name="Coin5" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-24486.771, 3892.6445)
+position = Vector2(-24459.406, 4259.6924)
 
 [node name="Coin6" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-24448.77, 3891.7104)
+position = Vector2(-24099.389, 3671.3142)
 
 [node name="Coin7" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-24410.771, 3892.7761)
+position = Vector2(-23997.988, 3441.4895)
 
 [node name="Coin8" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-24374.77, 3891.8384)
+position = Vector2(-24143.586, 3209.2373)
 
 [node name="Coin9" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-24341.771, 3892.8958)
+position = Vector2(-23750.402, 3101.9175)
 
 [node name="Coin10" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-24374.113, 4090.8398)
+position = Vector2(-23497.764, 3312.3547)
 
 [node name="Coin11" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-24329.068, 4064.918)
+position = Vector2(-23031.418, 3111.1614)
 
 [node name="Coin12" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-24288.111, 4088.9885)
+position = Vector2(-22878.416, 3110.426)
 
 [node name="Coin13" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-24251.066, 4064.0527)
+position = Vector2(-22755.412, 3109.6387)
 
 [node name="Coin14" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-24215.107, 4088.115)
+position = Vector2(-22425.404, 3105.2095)
 
 [node name="Coin15" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-24168.242, 4166.1963)
-
-[node name="Coin17" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-23758.906, 3972.904)
-
-[node name="Coin18" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-24142.459, 3713.2402)
-
-[node name="Coin19" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-24101.426, 3694.3113)
-
-[node name="Coin20" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-24062.459, 3713.3787)
-
-[node name="Coin21" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-24034.05, 3477.4272)
-
-[node name="Coin22" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-23993.018, 3458.4983)
-
-[node name="Coin23" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-23954.05, 3477.5657)
-
-[node name="Coin24" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-24373.744, 3299.8394)
-
-[node name="Coin25" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-24332.71, 3280.9104)
-
-[node name="Coin26" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-24293.744, 3299.9778)
-
-[node name="Coin27" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-24125.62, 3226.2686)
-
-[node name="Coin28" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-24082.615, 3225.343)
-
-[node name="Coin29" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-24041.615, 3225.4138)
-
-[node name="Coin30" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-23971.613, 3224.5352)
-
-[node name="Coin31" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-23928.61, 3223.6096)
-
-[node name="Coin32" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-23887.61, 3223.6804)
-
-[node name="Coin33" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-23792.572, 3200.8447)
-
-[node name="Coin34" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-23792.504, 3161.8447)
-
-[node name="Coin35" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-23792.434, 3119.8445)
-
-[node name="Coin36" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-23794.37, 3083.8413)
-
-[node name="Coin37" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-23593.375, 3087.189)
-
-[node name="Coin38" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-23454.793, 3328.429)
-
-[node name="Coin39" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-23492.766, 3313.3633)
-
-[node name="Coin41" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-23074.434, 3120.087)
-
-[node name="Coin42" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-23033.432, 3119.158)
-
-[node name="Coin43" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-22996.432, 3119.2217)
-
-[node name="Coin44" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-22955.43, 3118.2927)
-
-[node name="Coin45" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-22914.428, 3117.3638)
-
-[node name="Coin46" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-22829.428, 3116.5105)
-
-[node name="Coin47" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-22788.426, 3115.5815)
-
-[node name="Coin48" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-22751.426, 3115.6453)
-
-[node name="Coin49" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-22710.424, 3114.7163)
-
-[node name="Coin50" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-22669.422, 3113.7874)
-
-[node name="Coin51" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-22583.422, 3115.9363)
-
-[node name="Coin52" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-22542.42, 3115.0073)
-
-[node name="Coin53" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-22505.42, 3115.071)
-
-[node name="Coin54" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-22464.418, 3114.142)
-
-[node name="Coin55" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-22423.416, 3113.2131)
-
-[node name="Coin56" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-22583.422, 3115.9363)
-
-[node name="Coin57" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-22542.42, 3115.0073)
-
-[node name="Coin58" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-22505.42, 3115.071)
-
-[node name="Coin59" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-22464.418, 3114.142)
-
-[node name="Coin60" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-22423.416, 3113.2131)
-
-[node name="Coin61" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-22331.42, 3114.3723)
-
-[node name="Coin62" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-22290.418, 3113.4434)
-
-[node name="Coin63" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-22253.418, 3113.507)
-
-[node name="Coin64" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-22212.416, 3112.5781)
-
-[node name="Coin65" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-22171.414, 3111.6492)
-
-[node name="Coin66" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-22331.42, 3114.3723)
-
-[node name="Coin67" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-22290.418, 3113.4434)
-
-[node name="Coin68" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-22253.418, 3113.507)
-
-[node name="Coin69" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-22212.416, 3112.5781)
-
-[node name="Coin70" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-22171.414, 3111.6492)
-
-[node name="Coin71" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-22072.418, 3112.82)
-
-[node name="Coin72" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-22031.416, 3111.891)
-
-[node name="Coin73" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-21994.416, 3111.9548)
-
-[node name="Coin74" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-21953.414, 3111.026)
-
-[node name="Coin75" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-21912.412, 3110.097)
-
-[node name="Coin76" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-22072.418, 3112.82)
-
-[node name="Coin77" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-22031.416, 3111.891)
-
-[node name="Coin78" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-21994.416, 3111.9548)
-
-[node name="Coin79" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-21953.414, 3111.026)
-
-[node name="Coin80" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-21912.412, 3110.097)
-
-[node name="Coin81" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-21000.174, 2971.675)
-
-[node name="Coin82" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-20948.172, 2971.765)
-
-[node name="Coin83" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-21024.928, 2830.6318)
-
-[node name="Coin84" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-20991.62, 2652.6892)
-
-[node name="Coin85" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-20588.084, 2342.3867)
-
-[node name="Coin86" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-20631.08, 2340.3125)
-
-[node name="Coin87" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-20673.078, 2339.2397)
-
-[node name="Coin88" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-21474.605, 2064.8528)
-
-[node name="Coin89" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-21430.602, 2063.9292)
-
-[node name="Coin90" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-21451.846, 2204.8926)
-
-[node name="Coin91" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-21401.846, 2204.9788)
-
-[node name="Coin92" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-21349.848, 2206.0686)
-
-[node name="Coin93" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-21019.516, 2014.64)
-
-[node name="Coin94" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-20553.215, 1840.4467)
-
-[node name="Coin95" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-21374.889, 1651.0248)
-
-[node name="Coin96" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-21371.547, 1454.0303)
-
-[node name="Coin97" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-21377.191, 1249.0203)
-
-[node name="Coin98" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-21489.998, 1136.8248)
-
-[node name="Coin99" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-20957.857, 1055.7454)
-
-[node name="Coin100" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-20900.857, 1055.844)
-
-[node name="Coin101" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-20845.854, 1053.9391)
-
-[node name="Coin102" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-20789.852, 1053.036)
-
-[node name="Coin103" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-20732.852, 1053.1346)
-
-[node name="Coin104" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-20677.848, 1051.2297)
-
-[node name="Coin105" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-20171.688, 957.1053)
-
-[node name="Coin106" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-20114.688, 957.2039)
-
-[node name="Coin107" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-20059.684, 955.299)
-
-[node name="Coin108" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-19223.846, 472.74426)
-
-[node name="Coin109" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-18962.854, 476.19574)
-
-[node name="Coin110" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-18704.85, 475.64206)
-
-[node name="Coin111" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-18764.912, -66.46268)
-
-[node name="Coin112" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-19247.732, -171.29803)
-
-[node name="Coin113" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-18623.6, -247.21843)
-
-[node name="Coin114" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-16937.709, -183.30182)
-
-[node name="Coin115" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-16585.713, -180.69286)
-
-[node name="Coin116" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-16241.708, -183.09776)
-
-[node name="Coin117" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-15366.461, -324.58383)
-
-[node name="Coin119" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-15147.4, -359.20493)
-
-[node name="Coin120" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-14838.403, -357.67035)
-
-[node name="Coin121" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-14565.295, -420.19797)
-
-[node name="Coin122" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-14390.234, -454.8952)
-
-[node name="Coin123" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-13985.218, -464.19452)
-
-[node name="Coin124" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-13454.774, -720.2773)
-
-[node name="Coin125" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-13076.524, -864.62317)
-
-[node name="Coin126" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-12907.501, -877.33075)
-
-[node name="Coin127" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-12765.472, -894.0851)
-
-[node name="Coin128" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-12608.507, -873.81354)
-
-[node name="Coin129" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-12482.431, -917.59546)
-
-[node name="Coin130" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-12362.515, -869.38794)
-
-[node name="Coin131" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-12250.414, -927.1941)
-
-[node name="Coin132" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-10460.733, -741.0978)
-
-[node name="Coin133" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-10432.737, -739.04926)
-
-[node name="Coin134" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-10310.753, -729.83826)
-
-[node name="Coin135" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-10276.748, -732.7794)
-
-[node name="Coin136" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-10241.76, -725.7189)
-
-[node name="Coin137" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-9959.521, -863.2309)
-
-[node name="Coin138" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-9750.355, -958.86914)
-
-[node name="Coin139" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-9576.231, -1030.568)
-
-[node name="Coin140" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-9413.175, -1063.286)
-
-[node name="Coin141" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-9166.431, -1492.8599)
-
-[node name="Coin142" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-8819.504, -1450.2595)
-
-[node name="Coin143" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-8161.4736, -1467.1212)
-
-[node name="Coin144" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-7601.907, -1216.1528)
-
-[node name="Coin145" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-7589.549, -845.13086)
-
-[node name="Coin146" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-7542.5493, -845.04956)
-
-[node name="Coin147" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-7490.5527, -842.9596)
-
-[node name="Coin148" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-7490.7793, -1289.9607)
-
-[node name="Coin149" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-7249.0117, -1155.5422)
-
-[node name="Coin156" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-7291.06, -1127.615)
-
-[node name="Coin157" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-6665.1855, -1054.5321)
-
-[node name="Coin158" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-6603.151, -1074.4248)
-
-[node name="Coin159" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-6536.1006, -1103.3088)
-
-[node name="Coin160" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-6483.039, -1139.2169)
-
-[node name="Coin161" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-6256.9546, -1187.826)
-
-[node name="Coin162" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-6197.8975, -1220.7238)
-
-[node name="Coin163" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-6145.828, -1260.6339)
-
-[node name="Coin164" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-5566.9365, -1197.6323)
-
-[node name="Coin165" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-5488.935, -1198.4976)
-
-[node name="Coin166" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-5409.9316, -1200.3607)
-
-[node name="Coin167" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-5325.93, -1201.2156)
-
-[node name="Coin168" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-5254.933, -1199.0927)
-
-[node name="Coin169" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-4578.2095, -1038.9215)
-
-[node name="Coin170" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-4500.208, -1039.7867)
-
-[node name="Coin171" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-4421.2046, -1041.6499)
-
-[node name="Coin172" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-4337.203, -1042.5048)
-
-[node name="Coin173" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-4266.206, -1040.3818)
-
-[node name="Coin174" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-2053.0176, -569.55237)
-
-[node name="Coin175" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-1975.0161, -570.4176)
-
-[node name="Coin176" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-1896.0127, -572.28076)
-
-[node name="Coin177" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-1812.0112, -573.1356)
-
-[node name="Coin178" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-1741.0142, -571.0127)
-
-[node name="Coin150" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-7203.0513, -1132.4628)
-
-[node name="Coin151" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-7150.012, -1155.371)
-
-[node name="Coin152" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-7105.057, -1129.2931)
-
-[node name="Coin153" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-7070.012, -1155.2327)
-
-[node name="Coin154" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-7032.0557, -1130.1669)
-
-[node name="Coin155" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-7032.0557, -1130.1669)
-
-[node name="Coin118" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-15616.434, -341.0163)
-
-[node name="Coin40" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-23526.793, 3328.3044)
+position = Vector2(-22278.406, 3105.4639)
 
 [node name="Coin16" parent="coins" instance=ExtResource("39_jc57u")]
-position = Vector2(-23818.455, 4289.802)
+position = Vector2(-22142.408, 3106.6992)
+
+[node name="Coin17" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-21553.424, 3116.7183)
+
+[node name="Coin18" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-20979.135, 2949.7112)
+
+[node name="Coin19" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-21477.006, 2874.85)
+
+[node name="Coin20" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-20819.582, 2631.987)
+
+[node name="Coin21" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-20758.656, 2096.0913)
+
+[node name="Coin22" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-20559.373, 1931.436)
+
+[node name="Coin23" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-21487.176, 1816.8308)
+
+[node name="Coin24" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-21372.732, 1562.0284)
+
+[node name="Coin25" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-21484.867, 1060.8335)
+
+[node name="Coin26" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-20553.791, 1017.4443)
+
+[node name="Coin27" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-19738.432, 810.8545)
+
+[node name="Coin28" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-19231.857, 479.7304)
+
+[node name="Coin29" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-18956.855, 477.20615)
+
+[node name="Coin30" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-18699.854, 477.65076)
+
+[node name="Coin31" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-18768.922, -60.469543)
+
+[node name="Coin32" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-16771.662, -209.01459)
+
+[node name="Coin33" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-16411.672, -204.39182)
+
+[node name="Coin34" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-15370.452, -330.59073)
+
+[node name="Coin35" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-15142.394, -363.19626)
+
+[node name="Coin36" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-14018.192, -479.25162)
+
+[node name="Coin37" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-13743.031, -571.7757)
+
+[node name="Coin38" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-13464.855, -673.2947)
+
+[node name="Coin39" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-12880.489, -884.284)
+
+[node name="Coin40" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-12644.497, -879.8758)
+
+[node name="Coin41" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-10435.735, -740.0545)
+
+[node name="Coin42" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-10103.612, -811.48004)
+
+[node name="Coin43" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-9026.676, -1350.6178)
+
+[node name="Coin44" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-8304.588, -1401.3685)
+
+[node name="Coin45" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-7298.0386, -1140.627)
+
+[node name="Coin46" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-4986.9116, -1211.629)
+
+[node name="Coin47" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-3735.4321, -1487.4644)
+
+[node name="Coin48" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-3171.0889, -1107.4875)
+
+[node name="Coin49" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-2946.2654, -1005.09845)
+
+[node name="Coin50" parent="coins" instance=ExtResource("39_jc57u")]
+position = Vector2(-2732.4597, -892.7284)
 
 [node name="WorldTitle" parent="." instance=ExtResource("42_66l3j")]
 world_name = "Everdew"
+
+[node name="CanvasLayer2" parent="." instance=ExtResource("43_ip68l")]

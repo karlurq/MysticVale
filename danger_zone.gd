@@ -20,9 +20,9 @@ func _ready() -> void:
 	monitorable = true
 	
 	# Set collision layers for proper detection
-	# Layer 8 for danger zones, Mask 1 to detect player
+	# Layer 8 for danger zones, Mask 4 to detect player body (now on layer 4)
 	collision_layer = 8
-	collision_mask = 1
+	collision_mask = 4
 	
 	if debug:
 		print("[DangerZone] Ready at: ", global_position)

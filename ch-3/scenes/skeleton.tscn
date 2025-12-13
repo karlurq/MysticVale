@@ -165,7 +165,7 @@ animations = [{
 size = Vector2(59, 50)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_224jr"]
-radius = 180.42311
+radius = 105.70005
 
 [node name="Skeleton" type="CharacterBody2D"]
 z_index = 2
@@ -184,6 +184,10 @@ frame_progress = 0.33711267
 position = Vector2(1.5, 3)
 shape = SubResource("RectangleShape2D_bogq3")
 one_way_collision = true
+
+[node name="EdgeRay" type="RayCast2D" parent="."]
+position = Vector2(0, 16)
+target_position = Vector2(0, 40)
 
 [node name="DamageZone" type="Area2D" parent="."]
 position = Vector2(-8, 2)

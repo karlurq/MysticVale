@@ -23,6 +23,10 @@ func _ready() -> void:
 	# ensure Area2D monitors bodies
 	monitoring = true
 	set_process(true)
+	# Ensure this Area2D can see the player body on layer 4
+	# Put checkpoints on their own layer (8) and detect player (4)
+	collision_layer = 8
+	collision_mask = 4
 
 	# get Label child if present
 	if has_node("Label"):
@@ -84,6 +88,7 @@ func _on_body_entered(body: Node) -> void:
 		_label.text = "Press [E] to save."
 	if _debug_marker:
 		_debug_marker.visible = true
+	_update_mobile_interact(true)
 
 
 func _on_body_exited(body: Node) -> void:
@@ -98,6 +103,7 @@ func _on_body_exited(body: Node) -> void:
 			_label.visible = false
 		if _debug_marker:
 			_debug_marker.visible = false
+		_update_mobile_interact(false)
 
 
 # ========== Input loop ==========
@@ -112,7 +118,10 @@ func _process(_delta: float) -> void:
 		player_in_range = null
 		return
 	
+	# Only respond to the dedicated 'interact' action so Jump (ui_accept) does not trigger saving.
 	if Input.is_action_just_pressed("interact"):
+		if debug:
+			print("Checkpoint: interact pressed while player in range -> saving")
 		if _just_saved:
 			if debug:
 				print("Checkpoint: saved recently; ignoring")
@@ -186,6 +195,7 @@ func _save_for_player(p: Node) -> void:
 		_label.visible = false
 	if _debug_marker:
 		_debug_marker.visible = false
+	_update_mobile_interact(false)
 	
 	# Show "Progress Saved!" message
 	print("=== CHECKPOINT: About to show Progress Saved message ===")
@@ -368,3 +378,21 @@ func _create_debug_visuals_if_needed() -> void:
 
 	if debug:
 		print("Checkpoint: created runtime debug HUD marker named '%s' (toggle visible when player enters)." % box.name)
+
+
+func _update_mobile_interact(visible: bool) -> void:
+	var tree := get_tree()
+	if not tree:
+		return
+	
+	# Prefer node in the 'mobile_controls' group.
+	var mc = tree.get_first_node_in_group("mobile_controls")
+	
+	# Fallback: search by name if group not set but MobileControls exists in the scene.
+	if not mc:
+		mc = tree.get_root().find_child("MobileControls", true, false)
+		if mc and not mc.is_in_group("mobile_controls"):
+			mc.add_to_group("mobile_controls")
+	
+	if mc and mc.has_method("set_interact_visible"):
+		mc.set_interact_visible(visible)

@@ -250,10 +250,10 @@ animations = [{
 size = Vector2(109, 128)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_kp6vr"]
-radius = 220.50072
+radius = 148.60414
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gowgm"]
-radius = 565.5316
+radius = 292.0839
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x7xqt"]
 size = Vector2(106, 127)
@@ -269,8 +269,7 @@ script = ExtResource("1_53435")
 position = Vector2(1.5258789e-05, 4.5625)
 scale = Vector2(0.14453125, 0.14562988)
 sprite_frames = SubResource("SpriteFrames_lathg")
-animation = &"walk"
-frame_progress = 0.6596785
+animation = &"attack"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(10.5, 3)

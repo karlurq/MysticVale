@@ -11,6 +11,7 @@ extends CharacterBody2D
 
 @onready var sprite: AnimatedSprite2D = $PumpkinMan
 @onready var damage_zone: Area2D = $DamageZone
+@onready var edge_ray: RayCast2D = get_node_or_null("EdgeRay")
 @onready var death_sfx = $DeathSFX
 @onready var attack_sfx = $AttackSFX
 @onready var hurt_sfx = $HurtSFX
@@ -37,7 +38,7 @@ func _ready():
 	
 	
 	collision_layer = 64  
-	collision_mask = 1 + 2  
+	collision_mask = 1  
 
 	if damage_zone:
 		print("[PumpkinMan] DamageZone monitoring:", damage_zone.monitoring)
@@ -46,7 +47,8 @@ func _ready():
 		damage_zone.monitoring = true
 		damage_zone.monitorable = true
 		damage_zone.collision_layer = 64  
-		damage_zone.collision_mask = 1 + 2  
+		# Detect terrain (1), other enemies/areas (2), and the player body on layer 4
+		damage_zone.collision_mask = 1 + 2 + 4  
 		damage_zone.position.x = 0  
 		print("[PumpkinMan] Forced damage_zone settings: monitoring=true, layer=64, mask=3, position.x=0")
 		damage_zone.body_entered.connect(_on_damage_zone_body_entered)
@@ -62,6 +64,15 @@ func _physics_process(delta: float) -> void:
 
 	
 	velocity.y += GRAVITY * delta
+	
+	# Update edge ray to always point in the current movement direction and detect missing floor
+	if edge_ray and is_on_floor():
+		edge_ray.position.x = direction * 20.0
+		edge_ray.force_raycast_update()
+		if not edge_ray.is_colliding():
+			# About to walk off a ledge; turn around instead of falling
+			direction *= -1
+			velocity.x = 0
 
 	
 	var player_ref = null

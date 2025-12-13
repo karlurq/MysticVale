@@ -1,21 +1,20 @@
-[gd_scene load_steps=9 format=3 uid="uid://bcj3hhuxggsfw"]
+[gd_scene load_steps=8 format=3 uid="uid://bcj3hhuxggsfw"]
 
 [ext_resource type="Script" uid="uid://r0xvcg5q03l5" path="res://MainMenu/settings_menu/settings_menu.gd" id="1_svoao"]
 [ext_resource type="Texture2D" uid="uid://f35gfm0t3e7o" path="res://MainMenu/settings_menu/assets/buttons/button4.png" id="2_flgte"]
-[ext_resource type="FontFile" uid="uid://cgd53mytwxn2m" path="res://MainMenu/settings_menu/assets/font/Jacquard12-Regular.ttf" id="2_jttlj"]
-[ext_resource type="FontFile" uid="uid://cgd53mytwxn2m" path="res://MainMenu/Font/Jacquard12-Regular.ttf" id="4_kiqau"]
+[ext_resource type="FontFile" uid="uid://cgd53mytwxn2m" path="res://MainMenu/settings_menu/assets/font/Jacquard12-Regular.ttf" id="4_kiqau"]
 [ext_resource type="Texture2D" uid="uid://sre273uciseq" path="res://MainMenu/GUI/new_atlas_texture.tres" id="5_dxx07"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_im545"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_oibr1"]
-font = ExtResource("2_jttlj")
+font = ExtResource("4_kiqau")
 font_size = 47
 outline_size = 10
 outline_color = Color(0.021434637, 0.021434635, 0.021434633, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_jttlj"]
-font = ExtResource("2_jttlj")
+font = ExtResource("4_kiqau")
 font_size = 20
 outline_size = 5
 outline_color = Color(0.00069389754, 0.00069389766, 0.0006938976, 1)
@@ -101,12 +100,33 @@ value = 50.0
 tick_count = 10
 ticks_on_borders = true
 
+[node name="CreditsButton" type="TextureButton" parent="Panel"]
+layout_mode = 0
+offset_left = 146.0
+offset_top = 256.0
+offset_right = 261.7143
+offset_bottom = 289.0
+texture_normal = ExtResource("5_dxx07")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="Panel/CreditsButton"]
+layout_mode = 0
+offset_left = 33.999977
+offset_top = 7.000004
+offset_right = 98.32679
+offset_bottom = 33.000004
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("4_kiqau")
+theme_override_font_sizes/font_size = 20
+text = "Credits"
+
 [node name="BackButton" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = 591.0
-offset_top = 505.0
-offset_right = 665.6075
-offset_bottom = 542.0
+offset_left = 592.0
+offset_top = 536.0
+offset_right = 666.6075
+offset_bottom = 573.0
 texture_normal = ExtResource("5_dxx07")
 stretch_mode = 0
 
@@ -122,4 +142,5 @@ theme_override_fonts/font = ExtResource("4_kiqau")
 theme_override_font_sizes/font_size = 20
 text = "Back"
 
+[connection signal="pressed" from="Panel/CreditsButton" to="." method="_on_credits_button_pressed"]
 [connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

@@ -5,6 +5,7 @@ signal closed  # Signal to notify when settings menu is closed
 @onready var volume_slider = $Panel/VBoxContainer/VolumeSlider
 @onready var fullscreen_toggle = $Panel/VBoxContainer/FullscreenToggle
 @onready var resolution_dropdown = $Panel/VBoxContainer/ResolutionDropdown
+@onready var credits_button = $Panel/VBoxContainer/CreditsButton
 @onready var back_button = $BackButton  # BackButton is a direct child of SettingsMenu
 @onready var test_sound = get_node_or_null("Panel/VBoxContainer/TestSound")  # Optional AudioStreamPlayer node
 
@@ -27,6 +28,8 @@ func _ready():
 		fullscreen_toggle.toggled.connect(_on_fullscreen_toggled)
 	if resolution_dropdown:
 		resolution_dropdown.item_selected.connect(_on_resolution_selected)
+	if credits_button:
+		credits_button.pressed.connect(_on_credits_button_pressed)
 	if back_button:
 		back_button.pressed.connect(_on_back_pressed)
 	else:
@@ -102,6 +105,26 @@ func _on_back_pressed():
 		closed.emit()  # Emit signal to close the overlay
 	# Don't queue_free here - let the parent handle cleanup
 	# queue_free()
+
+
+func _on_credits_button_pressed() -> void:
+	print("[SettingsMenu] Credits button pressed - going to credits scene")
+	call_deferred("_change_to_credits")
+
+
+func _change_to_credits() -> void:
+	var tree = get_tree()
+	if not tree:
+		push_error("[SettingsMenu] Cannot access scene tree for credits!")
+		return
+	
+	var path = "res://chapter_five/ANOTHERWORLD/credits.tscn"
+	if not ResourceLoader.exists(path):
+		push_error("[SettingsMenu] Credits scene not found at: " + path)
+		return
+	
+	print("[SettingsMenu] Changing to credits scene: ", path)
+	tree.change_scene_to_file(path)
 
 func _on_back_button_pressed() -> void:
 	# This is called when the TextureButton is clicked

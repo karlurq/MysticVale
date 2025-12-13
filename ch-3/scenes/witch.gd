@@ -75,22 +75,23 @@ func _ready():
 	base_y_position = global_position.y
 	orbit_center = global_position
 	circle_angle = randf() * TAU  
-	
-	
+		
+		
 	if has_node("CollisionShape2D"):
 		var collision_shape = get_node("CollisionShape2D")
 		collision_shape.one_way_collision = false
 	
 	
 	collision_layer = 64
-	collision_mask = 1 + 2  
+	collision_mask = 1  
 	
 	
 	if damage_zone:
 		damage_zone.monitoring = true
 		damage_zone.monitorable = true
 		damage_zone.collision_layer = 64
-		damage_zone.collision_mask = 1 + 2
+		# Detect terrain (1), other enemies/areas (2), and the player body on layer 4
+		damage_zone.collision_mask = 1 + 2 + 4
 		if not damage_zone.body_entered.is_connected(_on_damage_zone_body_entered):
 			damage_zone.body_entered.connect(_on_damage_zone_body_entered)
 		if not damage_zone.body_exited.is_connected(_on_damage_zone_body_exited):

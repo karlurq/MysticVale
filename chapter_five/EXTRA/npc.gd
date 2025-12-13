@@ -26,6 +26,7 @@ func _ready():
 	interaction_area.body_exited.connect(_on_body_exited)
 	$Label.visible = false
 	$Label.text = "Press [E] to interact."
+	_update_mobile_interact(false)
 
 func _process(_delta):
 	if player_in_range and Input.is_action_just_pressed("interact") and not dialogue_active:
@@ -43,11 +44,13 @@ func _on_body_entered(body: Node):
 	if body.is_in_group("character"):
 		player_in_range = true
 		$Label.visible = true
+		_update_mobile_interact(true)
 
 func _on_body_exited(body: Node):
 	if body.is_in_group("character"):
 		player_in_range = false
 		$Label.visible = false
+		_update_mobile_interact(false)
 
 # Start dialogue
 func _start_dialogue():
@@ -74,3 +77,11 @@ func _end_dialogue():
 	dialogue_ui.visible = false
 	if breath_sfx:
 		breath_sfx.stop()
+	if not player_in_range:
+		_update_mobile_interact(false)
+
+
+func _update_mobile_interact(visible: bool) -> void:
+	var mc = get_tree().get_first_node_in_group("mobile_controls")
+	if mc and mc.has_method("set_interact_visible"):
+		mc.set_interact_visible(visible)

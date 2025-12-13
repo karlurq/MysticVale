@@ -82,7 +82,7 @@ func _ready() -> void:
 	
 	# Set up collision layers - Enemy on layer 64
 	collision_layer = 64
-	collision_mask = 1 + 2  # Detect layer 1 (terrain/player) + layer 2 (player attacks)
+	collision_mask = 1  # Physically collide only with terrain (layer 1)
 	
 	# Auto-detect or find sprite
 	_setup_sprite()
@@ -138,7 +138,7 @@ func _setup_damage_zone() -> void:
 		damage_zone.monitoring = true
 		damage_zone.monitorable = true
 		damage_zone.collision_layer = 64
-		damage_zone.collision_mask = 1 + 2  # Detect player (1) and player attacks (2)
+		damage_zone.collision_mask = 1 + 2 + 4  # Detect terrain/enemies (1,2) and player on layer 4
 		
 		# Center the damage zone
 		damage_zone.position.x = 0

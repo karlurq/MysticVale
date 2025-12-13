@@ -94,9 +94,11 @@ offset_left = 20.0
 offset_top = 74.0
 offset_right = 212.0
 offset_bottom = 101.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = 1
 theme_override_constants/outline_size = 4
 theme_override_fonts/font = ExtResource("4_640wx")
-theme_override_font_sizes/font_size = 8
+theme_override_font_sizes/font_size = 10
 text = "Quest: Collect every coin hidden across the land. 
 Only then will the ancient portal open once more."

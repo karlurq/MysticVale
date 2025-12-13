@@ -36,13 +36,13 @@ func _ready():
 	
 	# Set collision layers - Enemy on layer 64
 	collision_layer = 64
-	collision_mask = 1 + 2
+	collision_mask = 1
 
 	if damage_zone:
 		damage_zone.monitoring = true
 		damage_zone.monitorable = true
 		damage_zone.collision_layer = 64
-		damage_zone.collision_mask = 1 + 2
+		damage_zone.collision_mask = 1 + 2 + 4
 		# CENTER the hitbox so it works from both sides
 		damage_zone.position.x = 0
 		damage_zone.body_entered.connect(_on_damage_zone_body_entered)

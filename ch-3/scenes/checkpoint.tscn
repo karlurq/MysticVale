@@ -61,12 +61,12 @@ position = Vector2(1, 0)
 shape = SubResource("RectangleShape2D_7dqgm")
 
 [node name="Label" type="Label" parent="."]
-offset_left = -66.0
-offset_top = -95.0
-offset_right = 59.0
-offset_bottom = -72.0
+offset_left = -97.0
+offset_top = -75.0
+offset_right = 117.0
+offset_bottom = -52.0
 theme_override_fonts/font = ExtResource("3_tnhlw")
-text = "Press [E] to save."
+text = "Press [E / Interact] to save. "
 metadata/_edit_use_anchors_ = true
 
 [node name="CheckpointSFX" type="AudioStreamPlayer2D" parent="."]

@@ -80,6 +80,15 @@ var _jump_buffer_timer: float = 0.0
 var _hit_instances_this_attack: Dictionary = {}
 
 # --------------------
+# Mobile touch input
+# --------------------
+var _touch_left: bool = false
+var _touch_right: bool = false
+var _touch_jump: bool = false
+var _touch_attack: bool = false
+var _touch_dash: bool = false
+
+# --------------------
 # Damage feature
 # --------------------
 var invincible: bool = false
@@ -133,11 +142,8 @@ func _ready() -> void:
 		push_error("[MC] NO AnimatedSprite2D found as child.")
 		return
 
-	# Starting checkpoint
-	last_checkpoint_position = global_position
-	
-	# DON'T save initial checkpoint state - let player manually save at checkpoints
-	# This prevents overwriting actual checkpoint saves with 0 coins
+	# DON'T save initial checkpoint position here. It will be set by the SpawnPoint
+	# (initial spawn) and by checkpoint Areas when the player saves.
 
 	health_changed.emit(health, max_health)
 	stamina_changed.emit(stamina, max_stamina)
@@ -150,9 +156,12 @@ func _ready() -> void:
 		slash_effect.visible = false
 	
 	# Set up collision layers - CRITICAL for combat!
-	# Player is on layer 1, detects layers 1 (self/terrain) and 64 (enemies)
-	collision_layer = 1  # Player exists on layer 1
-	collision_mask = 1 + 64  # Detect layer 1 (terrain) + layer 64 (enemies)
+	# Player body lives on both layer 1 and 4 so older Areas that expect the
+	# player on layer 1 still detect it, and new systems can use layer 4.
+	# We do NOT include enemy layer 64 in the mask, so the player cannot
+	# physically push enemies (their bodies are on 64).
+	collision_layer = 1 + 4      # Player exists on layers 1 and 4
+	collision_mask = 1 + 64      # Collide physically with terrain (1) and enemies (64)
 	print("[Player] Collision setup - Layer:", collision_layer, "Mask:", collision_mask)
 
 	if knife_hitbox:
@@ -473,8 +482,10 @@ func _perform_dash(dash_left: bool) -> void:
 # Checkpoint system
 # --------------------
 func set_checkpoint(new_position: Vector2) -> void:
-	last_checkpoint_position = new_position
-	print("Checkpoint set at: ", new_position)
+	# Store a respawn position slightly above the checkpoint Area2D center so the
+	# player doesn't respawn embedded in the ground or walls.
+	last_checkpoint_position = new_position + Vector2(0, -12)
+	print("Checkpoint set at: ", last_checkpoint_position, " (raw:", new_position, ")")
 	
 	# SAVE COINS AT CHECKPOINT - ABSOLUTELY CRITICAL
 	print(">>> ATTEMPTING TO SAVE COINS <<<")
@@ -599,6 +610,16 @@ func _physics_process(delta: float) -> void:
 		attack_timer -= delta
 		if attack_timer <= 0.0:
 			is_attacking = false
+			# Attack just finished: immediately pick a normal movement animation
+			if sprite:
+				var want_after_attack := "idle"
+				if not is_on_floor():
+					want_after_attack = "jump" if velocity.y < 0 else "fall"
+				elif abs(velocity.x) > 10:
+					want_after_attack = "run"
+				if sprite.sprite_frames and sprite.sprite_frames.has_animation(want_after_attack):
+					_current_anim = want_after_attack
+					sprite.play(_current_anim)
 
 	# -------- Coyote & Jump Buffer --------
 	if is_on_floor():
@@ -627,8 +648,8 @@ func _physics_process(delta: float) -> void:
 	if _dash_cooldown > 0.0:
 		_dash_cooldown -= delta
 	
-	# -------- Shift Key Dash --------
-	if Input.is_key_pressed(KEY_SHIFT) and not is_attacking and not is_dashing and current_stamina_uses > 0 and _dash_cooldown <= 0.0:
+	# -------- Dash (Shift key or 'dash' action) --------
+	if (Input.is_key_pressed(KEY_SHIFT) or Input.is_action_pressed("dash")) and not is_attacking and not is_dashing and current_stamina_uses > 0 and _dash_cooldown <= 0.0:
 		# Get current movement direction
 		var input_dir: float = Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
 		
@@ -649,6 +670,16 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		if dash_timer <= 0.0:
 			is_dashing = false
+			# Dash just finished: immediately pick a normal movement animation
+			if sprite:
+				var want_after_dash := "idle"
+				if not is_on_floor():
+					want_after_dash = "jump" if velocity.y < 0 else "fall"
+				elif abs(velocity.x) > 10:
+					want_after_dash = "run"
+				if sprite.sprite_frames and sprite.sprite_frames.has_animation(want_after_dash):
+					_current_anim = want_after_dash
+					sprite.play(_current_anim)
 		return  # skip normal movement while dashing
 
 	# -------- Horizontal movement --------

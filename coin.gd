@@ -11,7 +11,8 @@ func _ready():
 	
 	# Set up collision layers
 	collision_layer = 8  # Coins on layer 8
-	collision_mask = 1   # Detect player on layer 1
+	# Detect player body on layer 4 (player was moved off layer 1 for enemy collisions)
+	collision_mask = 4
 	
 	# Connect to player detection
 	body_entered.connect(_on_body_entered)

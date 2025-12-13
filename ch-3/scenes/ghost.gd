@@ -11,13 +11,14 @@ extends CharacterBody2D
 
 @onready var sprite: AnimatedSprite2D = $Ghost
 @onready var damage_zone: Area2D = $DamageZone
+@onready var edge_ray: RayCast2D = get_node_or_null("EdgeRay")
 @onready var death_sfx = $DeathSFX
 @onready var attack_sfx = $AttackSFX
 @onready var hurt_sfx = $HurtSFX
 @onready var hit_sfx = get_node_or_null("Hitsfx")
 @onready var health_bar = get_node_or_null("EnemyHealthBar")
 
-const GRAVITY := 500.0
+const GRAVITY := 500.0  # UNUSED for ghost; kept only for reference
 
 var current_health := max_health
 var start_position: Vector2
@@ -39,13 +40,14 @@ func _ready():
 	
 	
 	collision_layer = 64
-	collision_mask = 1 + 2
+	collision_mask = 1
 
 	if damage_zone:
 		damage_zone.monitoring = true
 		damage_zone.monitorable = true
 		damage_zone.collision_layer = 64
-		damage_zone.collision_mask = 1 + 2
+		# Detect terrain (1), other enemies/areas (2), and the player body on layer 4
+		damage_zone.collision_mask = 1 + 2 + 4
 		damage_zone.position.x = 0  
 		damage_zone.body_entered.connect(_on_damage_zone_body_entered)
 		damage_zone.body_exited.connect(_on_damage_zone_body_exited)
@@ -58,9 +60,9 @@ func _physics_process(delta: float) -> void:
 	if is_dead:
 		velocity = Vector2.ZERO
 		return
-
 	
-	velocity.y += GRAVITY * delta
+	# Ghost is a floating enemy: keep vertical velocity at 0 so it never falls.
+	velocity.y = 0
 
 	
 	var player_ref = null
@@ -72,7 +74,15 @@ func _physics_process(delta: float) -> void:
 				player_in_range = true
 				break
 	
-	
+	# Update edge ray to always point in the current movement direction and detect missing floor
+	if edge_ray and is_on_floor():
+		edge_ray.position.x = direction * 20.0
+		edge_ray.force_raycast_update()
+		if not edge_ray.is_colliding():
+			# About to walk off a ledge; turn around instead of falling
+			direction *= -1
+			velocity.x = 0
+
 	if not is_attacking and not is_hurt:
 		if player_ref:
 			var distance_to_player = global_position.distance_to(player_ref.global_position)

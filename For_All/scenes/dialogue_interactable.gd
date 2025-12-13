@@ -50,6 +50,7 @@ func _ready() -> void:
 		dialogue_ui.visible = false
 		_setup_dialogue_background()
 		_setup_dialogue_font()
+		_update_mobile_interact(false)
 	
 	if interaction_area:
 		print("[NPC_DEBUG] Area2D found")
@@ -151,6 +152,7 @@ func _process(_delta: float) -> void:
 				player_ref = player
 				if prompt_label:
 					prompt_label.visible = true
+				_update_mobile_interact(true)
 				print("[NPC_DEBUG] ", name, " - Player entered range! Distance:", distance)
 		else:
 			if player_in_range:
@@ -158,6 +160,7 @@ func _process(_delta: float) -> void:
 				player_ref = null
 				if prompt_label:
 					prompt_label.visible = false
+				_update_mobile_interact(false)
 				print("[NPC_DEBUG] ", name, " - Player left range. Distance:", distance)
 	
 	# Face the player if enabled and player is in range
@@ -288,3 +291,13 @@ func _end_dialogue() -> void:
 	# Return to idle animation
 	if sprite and sprite.sprite_frames.has_animation(idle_animation):
 		sprite.play(idle_animation)
+	
+	# After dialogue ends, keep interact button state based on whether player is still in range
+	if not player_in_range:
+		_update_mobile_interact(false)
+
+
+func _update_mobile_interact(visible: bool) -> void:
+	var mc = get_tree().get_first_node_in_group("mobile_controls")
+	if mc and mc.has_method("set_interact_visible"):
+		mc.set_interact_visible(visible)

@@ -121,6 +121,7 @@ func _on_body_entered(body: Node) -> void:
 	if _label and show_prompt:
 		_label.visible = true
 		_label.text = "Press [E] to enter"
+	_update_mobile_interact(true)
 
 func _on_body_exited(body: Node) -> void:
 	if not body:
@@ -134,6 +135,7 @@ func _on_body_exited(body: Node) -> void:
 		# Hide prompt
 		if _label:
 			_label.visible = false
+		_update_mobile_interact(false)
 
 # ========== Input loop ==========
 func _process(_delta: float) -> void:
@@ -185,6 +187,7 @@ func _enter_portal() -> void:
 	# Hide prompt
 	if _label:
 		_label.visible = false
+	_update_mobile_interact(false)
 	
 	# Play portal entry animation/effect
 	_play_portal_effect()
@@ -282,3 +285,9 @@ func _debug_target_text() -> String:
 		var rp := String(target_scene_packed.resource_path)
 		return rp if rp != "" else "[PackedScene]"
 	return target_scene
+
+
+func _update_mobile_interact(visible: bool) -> void:
+	var mc = get_tree().get_first_node_in_group("mobile_controls")
+	if mc and mc.has_method("set_interact_visible"):
+		mc.set_interact_visible(visible)
